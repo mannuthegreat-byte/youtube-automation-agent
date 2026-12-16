@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:05,500
+Drone hawa mein ek jagah kaise ruka rehta hai? Chaliye, ise khol kar dekhte hain.
+
+2
+00:00:05,600 --> 00:00:10,500
+Sab se pehle frame: halka, X ki shakal ka, taake hawa neeche ja sake.
+
+3
+00:00:10,600 --> 00:00:17,000
+Har kone par ek brushless motor. Is mein magnet ghoomte hain, aur coil apni jagah rehti hai.
+
+4
+00:00:17,100 --> 00:00:22,500
+ESC in coils ko baari baari bijli deta hai, taake motor tez ya ahista ghoome.
+
+5
+00:00:22,600 --> 00:00:29,000
+Do pankhe seedhe ghoomte hain, do ulte. Warna drone ka jism ulti taraf ghoomne lagega.
+
+6
+00:00:29,100 --> 00:00:37,000
+Beech mein flight controller, yaani dimagh. Aage jaana ho? Peeche ke motor tez, aur drone aage jhuk jata hai.
+
+7
+00:00:37,100 --> 00:00:43,000
+Gyroscope har second hazaaron baar jhukaav naapta hai, aur dimagh foran motors ko theek karta hai.
+
+8
+00:00:43,200 --> 00:00:48,000
+GPS batata hai ke drone kahan hai, taake hawa use door na le jaye.
+
+9
+00:00:48,300 --> 00:00:56,000
+Saat hisse, ek kaam: hawa mein tikna. Aap kaun sa hissa pehle banayenge? Comment karein!
+

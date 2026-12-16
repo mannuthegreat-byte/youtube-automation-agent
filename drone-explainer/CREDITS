@@ -1,0 +1,16 @@
+How a Drone Works (Urdu): credits for third-party material
+
+Font
+- Jost, by Owen Earl (indestructible type*). SIL Open Font License 1.1 (fonts/OFL-Jost.txt).
+
+Voice
+- Microsoft neural text-to-speech voice ur-PK-AsadNeural, through edge-tts (https://github.com/rany2/edge-tts, LGPL-3.0).
+  This is Microsoft's online speech service: check Microsoft's terms yourself before using the voice commercially.
+
+Code and tools
+- Built with the Lemo-Opuscar film-style library (https://github.com/lemomo-ai/lemo-opuscar): the Isometric Infographic
+  style. engine.js is copied from that style's demo unchanged. See the library's LICENSE for its terms.
+- Playwright / Chromium, FFmpeg.
+
+Music and sound effects
+- Original, synthesized in code for this film (mix.py). No samples.
