@@ -1,0 +1,18 @@
+Jelly Beds (Hindi and Urdu versions): credits for third-party material
+
+Font
+- Inter Tight, by The Inter Tight Project Authors. SIL Open Font License 1.1 (fonts/OFL-InterTight.txt).
+  Source: https://github.com/google/fonts/tree/main/ofl/intertight
+
+Voices
+- Microsoft neural text-to-speech voices hi-IN-MadhurNeural (Hindi) and ur-PK-AsadNeural (Urdu), through edge-tts
+  (https://github.com/rany2/edge-tts, LGPL-3.0). This is Microsoft's online speech service: check Microsoft's terms
+  yourself before using the voices commercially.
+
+Code and tools
+- Built with the Lemo-Opuscar film-style library (https://github.com/lemomo-ai/lemo-opuscar): the Glass Product Render
+  style; studio.js is adapted from that style's demo. See the library's LICENSE for its terms.
+- three.js (MIT), Playwright / Chromium, FFmpeg.
+
+Music and sound effects
+- Original, synthesized in code for this film (mix.py). No samples.

@@ -1,0 +1,28 @@
+1
+00:00:00,050 --> 00:00:03,000
+Kya aap jelly ke bed par soyein ge?
+
+2
+00:00:03,150 --> 00:00:09,000
+Level 1: Strawberry jelly bed. Koodo, aur dhapp se andar dhans jao.
+
+3
+00:00:09,150 --> 00:00:14,500
+Level 2: Mango jelly bed. Har karwat par lehrein uthti hain.
+
+4
+00:00:14,650 --> 00:00:20,500
+Level 3: Blue mint jelly bed. Thanda thanda, garmiyon ke liye perfect.
+
+5
+00:00:20,650 --> 00:00:26,000
+Level 4: Rainbow jelly bed. Saat rang, saat partein.
+
+6
+00:00:26,700 --> 00:00:31,500
+Par ek masla hai… isay saaf kaun kare ga?
+
+7
+00:00:31,650 --> 00:00:36,000
+Comment mein batao, aap kaun sa chunein ge!
+

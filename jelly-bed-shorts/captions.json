@@ -1,0 +1,20 @@
+{
+ "hi": {
+  "s1": "Kya aap jelly ke bed par soyenge?",
+  "s2": "Level 1: Strawberry jelly bed. Koodo, aur dhapp se andar dhans jao.",
+  "s3": "Level 2: Mango jelly bed. Har karwat par lehrein uthti hain.",
+  "s4": "Level 3: Blue mint jelly bed. Thanda-thanda, garmiyon ke liye perfect.",
+  "s5": "Level 4: Rainbow jelly bed. Saat rang, saat partein.",
+  "s6": "Par ek dikkat hai… ise saaf kaun karega?",
+  "s7": "Comment mein batao, aap kaun sa chunoge!"
+ },
+ "ur": {
+  "s1": "Kya aap jelly ke bed par soyein ge?",
+  "s2": "Level 1: Strawberry jelly bed. Koodo, aur dhapp se andar dhans jao.",
+  "s3": "Level 2: Mango jelly bed. Har karwat par lehrein uthti hain.",
+  "s4": "Level 3: Blue mint jelly bed. Thanda thanda, garmiyon ke liye perfect.",
+  "s5": "Level 4: Rainbow jelly bed. Saat rang, saat partein.",
+  "s6": "Par ek masla hai… isay saaf kaun kare ga?",
+  "s7": "Comment mein batao, aap kaun sa chunein ge!"
+ }
+}
