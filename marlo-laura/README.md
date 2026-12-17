@@ -12,5 +12,7 @@ the narrator tells the story while they act.
   `FACTS.md`, `CREDITS`, `TREATMENT.md`; rebuild with `build.sh`.
 - `ep02-lauras-rules/` · Ep. 2 "Laura's Rules" (69.5 s): four emergencies years apart (oil fire, smoke, a power line
   on the car, a flooded road); same files as Ep. 1.
+- `ep03-at-home/` · Ep. 3 "Laura's Rules: At Home" (62.5 s): four home mistakes (a gas leak at night, an earthquake, a
+  sparking toaster, a carbon monoxide alarm), with a cold-open hook; same files as Ep. 1.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.
