@@ -114,7 +114,12 @@ act = uniform_filter1d((np.abs(vo) > .02).astype(float), int(.3*SR))
 duck = 1 - .45*np.clip(act*4, 0, 1)
 rms = lambda a: np.sqrt(np.mean(a[np.abs(a) > 1e-4]**2))
 mus = mus*(rms(vo)/rms(mus.mean(1))/3.16)
-out = mus*duck[:, None] + fol*(.6 + .4*duck)[:, None] + vo[:, None]
+# effects: tame the peaks, then sit them ~12 dB under the voice by RMS, and duck them harder while the narrator speaks
+fol = np.stack([compress(fol[:, c], thr=.08, ratio=4) for c in (0, 1)], 1)
+fol = fol*(rms(vo)/rms(fol.mean(1))/4.0)
+fol = np.stack([limit(fol[:, c], .3) for c in (0, 1)], 1)          # no effect peaks above about −10 dBFS
+fduck = 1 - .55*np.clip(act*4, 0, 1)
+out = mus*duck[:, None] + fol*fduck[:, None] + vo[:, None]
 out = np.stack([limit(out[:, 0], .9), limit(out[:, 1], .9)], 1)
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
 sf.write(os.path.join(HERE, 'out', 'mix_en.wav'), out[:int(DUR*SR)], SR, subtype='PCM_24')
