@@ -15,7 +15,8 @@ export const LOOK = {
 
 const cap = (r, len, seg = 10) => { const g = new THREE.CapsuleGeometry(r, len, 4, seg); g.translate(0, -len / 2, 0); return g; };   // hangs down from the joint
 const sph = (r, w = 20, h = 14) => new THREE.SphereGeometry(r, w, h);
-const M = (geo, hex, p = [0, 0, 0], s = null) => { const m = new THREE.Mesh(geo, toon(hex)); m.position.set(...p); if (s) m.scale.set(...s); return m; };
+const SKIN = new Set(Object.values(LOOK).flatMap(l => [l.skin, l.skinD]));
+const M = (geo, hex, p = [0, 0, 0], s = null) => { const m = new THREE.Mesh(geo, toon(hex, SKIN.has(hex) ? { soft: 1 } : {})); m.position.set(...p); if (s) m.scale.set(...s); return m; };
 const G = (p = [0, 0, 0]) => { const g = new THREE.Group(); g.position.set(...p); return g; };
 
 // ── poses (semantic angles in radians; + is forward / outward / bent). Missing values come from idle.
@@ -178,6 +179,8 @@ export function makeChar(who) {
     for (const [k, m] of Object.entries(MO)) m.visible = k === X.mouth;
     mouth.scale.set(X.mw, 1 + X.mo * .3, 1);
   }
+  // characters cast shadows on the set but never receive any: no sun-shadow blotches on faces or clothes (cartoon look)
+  root.traverse(m => { if (m.isMesh) m.userData.noRecv = true; });
   return { root, hips, spine, head, hat, arms, legs, apply, who };
 }
 

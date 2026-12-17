@@ -19,10 +19,15 @@ const ramp = (() => {
   const d = new Uint8Array([110, 110, 110, 255, 200, 200, 200, 255, 255, 255, 255, 255]);
   const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
 })();
+// skin ramp: shade and light much closer, so faces never get a hard dark band across them
+const softRamp = (() => {
+  const d = new Uint8Array([214, 214, 214, 255, 238, 238, 238, 255, 255, 255, 255, 255]);
+  const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+})();
 const MATS = new Map();
-export function toon(hex, o = {}) {           // shared per colour; o.emissive for things that glow a little (sun-lit concrete etc.)
-  const k = hex + JSON.stringify(o);
-  if (!MATS.has(k)) MATS.set(k, new THREE.MeshToonMaterial({ color: new THREE.Color(hex), gradientMap: ramp, ...o }));
+export function toon(hex, o = {}) {           // shared per colour; o.soft: the skin ramp
+  const k = hex + JSON.stringify(o), { soft, ...rest } = o;
+  if (!MATS.has(k)) MATS.set(k, new THREE.MeshToonMaterial({ color: new THREE.Color(hex), gradientMap: soft ? softRamp : ramp, ...rest }));
   return MATS.get(k);
 }
 const NM = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
@@ -52,7 +57,7 @@ export function makeStage({ pr = 1.5, fov = 32 } = {}) {
   const parts = [];
   const post = makeOutline(renderer, scene, camera, W * pr, H * pr, { ink: INK }, parts, { lineMix: .62, lineDark: .38, rD: 2.2, rN: 1.4, kD: .0016 });
   // every mesh on layer 0 is outlined: register meshes (and whole groups) as they are made
-  function outline(obj) { obj.traverse(m => { if (m.isMesh && !m.userData.noLine) { m.userData.nm = NM; parts.push(m); m.castShadow = m.userData.noShadow ? false : true; m.receiveShadow = true; } }); return obj; }
+  function outline(obj) { obj.traverse(m => { if (m.isMesh && !m.userData.noLine) { m.userData.nm = NM; parts.push(m); m.castShadow = m.userData.noShadow ? false : true; m.receiveShadow = !m.userData.noRecv; } }); return obj; }
   function unline(obj) { obj.traverse(m => { if (m.isMesh) { m.layers.set(1); m.userData.noLine = true; const i = parts.indexOf(m); if (i >= 0) parts.splice(i, 1); } }); return obj; }
   function focusShadow(x, z) { sun.target.position.set(x, 0, z); sun.position.set(x - 18, 30, z + 14); }
   return { renderer, scene, camera, sky, sun, hemi, outline, unline, focusShadow, render: () => post.render(), parts };
