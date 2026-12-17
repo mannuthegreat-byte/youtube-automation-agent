@@ -37,6 +37,10 @@ export const POSES = {
   crossed: { armFwdL: .55, armFwdR: .55, elbowL: 1.95, elbowR: 1.95, armOutL: .02, armOutR: .02, twistL: .9, twistR: .9 },
   thumbsUp: { armFwdR: .9, armOutR: .25, elbowR: 1.7, twistR: .2, headTilt: .1 },
   hammer:  { armFwdL: .65, armFwdR: .65, elbowL: .9, elbowR: .9, armOutL: .02, armOutR: .02, lean: .18, headPitch: .3 },
+  crawl:   { crouch: .5, lean: 1.2, thighL: .1, thighR: .1, kneeL: 1.55, kneeR: 1.55, armFwdL: 1.15, armFwdR: 1.15, elbowL: .15, elbowR: .15, armOutL: .12, armOutR: .12, headPitch: -1.0 },
+  seated:  { crouch: .52, lean: -.05, thighL: 1.5, thighR: 1.5, kneeL: 1.5, kneeR: 1.5, armFwdL: .9, armFwdR: .9, elbowL: .5, elbowR: .5, armOutL: .1, armOutR: .1 },
+  cough:   { armFwdR: 1.1, armOutR: .05, elbowR: 2.2, twistR: .3, lean: .25, headPitch: .2, armFwdL: .3, elbowL: .5 },
+  phone:   { armFwdR: .4, armOutR: .45, elbowR: 2.5, twistR: -.4, headTilt: -.15, armFwdL: .1 },
   air:     { crouch: -.05, armOutL: 1.3, armOutR: 1.3, armFwdL: 1.3, armFwdR: 1.3, elbowL: .3, elbowR: .3, thighL: .6, thighR: .2, kneeL: 1.0, kneeR: .6, lean: -.15 },
 };
 const DEF = { crouch: 0, lean: 0, shoulder: 0, headYaw: 0, headPitch: 0, headTilt: 0, armFwdL: 0, armFwdR: 0, armOutL: .1, armOutR: .1, elbowL: .2, elbowR: .2, twistL: 0, twistR: 0, thighL: 0, thighR: 0, kneeL: 0, kneeR: 0 };

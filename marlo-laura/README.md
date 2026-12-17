@@ -10,5 +10,7 @@ the narrator tells the story while they act.
 - `characters/` · the character sheet (`characters.jpg`), the reference for every episode.
 - `ep01-bridge-gap/` · Ep. 1 "Why Bridges Have Gaps" (45 s): `ep01-bridge-gap.mp4`, `poster.jpg`, `subtitles_en.srt`,
   `FACTS.md`, `CREDITS`, `TREATMENT.md`; rebuild with `build.sh`.
+- `ep02-lauras-rules/` · Ep. 2 "Laura's Rules" (69.5 s): four emergencies years apart (oil fire, smoke, a power line
+  on the car, a flooded road); same files as Ep. 1.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.
