@@ -1,0 +1,19 @@
+How a Drone Holds Still (English): credits for third-party material
+
+Fonts
+- Inter, by The Inter Project Authors. SIL Open Font License 1.1 (fonts/OFL.md).
+- IBM Plex Mono, by IBM Corp. SIL Open Font License 1.1 (fonts/OFL.md).
+  Source for both: github.com/google/fonts.
+
+Voice
+- Microsoft neural text-to-speech voice en-US-AndrewNeural, through edge-tts (https://github.com/rany2/edge-tts, LGPL-3.0).
+  This is Microsoft's online speech service: check Microsoft's terms yourself before using the voice commercially.
+
+Code and tools
+- Built with the Lemo-Opuscar film-style library (https://github.com/lemomo-ai/lemo-opuscar): the Color-Coded Mechanism style.
+  film-outline.js and gears.js are copied from that style's demo unchanged; the shader in drone.js is adapted from its film.js.
+  See the library's LICENSE for its terms.
+- three.js (MIT), Playwright / Chromium, FFmpeg.
+
+Music and sound effects
+- Original, synthesized in code for this film (mix.py). No samples.
