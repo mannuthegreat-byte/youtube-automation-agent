@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Marlo & Laura · character sheet</title>
+<style>
+@font-face{font-family:"Lilita";src:url(kit/fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:"Inter";src:url(kit/fonts/Inter-VF.ttf);font-weight:100 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F6EFE4}
+#stage,#ov{position:absolute;inset:0}
+#ov{pointer-events:none}
+.nm{position:absolute;font:400 84px/1 "Lilita";color:#fff;-webkit-text-stroke:12px #2A2320;paint-order:stroke fill;letter-spacing:.01em}
+.d{position:absolute;font:600 30px/1.3 "Inter";color:#2A2320;width:480px}
+.t{position:absolute;font:500 22px/1 "Inter";color:#6c6158;letter-spacing:.12em;text-transform:uppercase}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage"></div><div id="ov">
+<div class="nm" style="left:70px;top:625px">MARLO</div><div class="d" style="left:72px;top:720px;width:900px">Confident. Has a plan. The plan is wrong.</div>
+<div class="nm" style="left:70px;top:1300px">LAURA</div><div class="d" style="left:72px;top:1395px;width:900px">Bridge inspector, engineer, patient (mostly).</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { makeStage, W, H } from './kit/toon.js';
+import { makeChar, animate } from './kit/chars.js';
+const S = makeStage({ pr: 1.5, fov: 24 });
+S.sky('#F6EFE4', '#F6EFE4', '#F6EFE4'); S.scene.fog = null;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: .18 })); floor.layers.set(1); S.scene.add(floor);
+// two rows of four: Marlo on top, Laura below
+const rows = [['marlo', .95, [['idle', 'happy', 0], ['point', 'smug', 35], ['shrug', 'grin', -15]]],
+              ['laura', -2.15, [['clipboard', 'neutral', 0, 1], ['facepalm', 'annoyed', 15, 1], ['handsHips', 'worried', -20, 0]]]];
+const rigs = [];
+for (const [who, y, list] of rows) list.forEach(([pose, expr, face, hat], i) => {
+  const r = makeChar(who); r.root.scale.setScalar(1); S.scene.add(S.outline(r.root));
+  rigs.push([r, [{ t: 0, x: -1.55 + i * 1.55, z: 0, face, pose, expr, hat: !!hat, y }]]);
+});
+S.camera.position.set(0, -.2, 21); S.camera.lookAt(0, -.75, 0); S.camera.updateProjectionMatrix();
+S.focusShadow(0, 0); S.sun.position.set(-6, 18, 14);
+window.DUR = 1; window.render = t => { for (const [r, tr] of rigs) { animate(r, tr, 2 + t); r.root.position.y = tr[0].y; } S.render(); };
+document.fonts.ready.then(() => window.READY = true);
+</script></body></html>

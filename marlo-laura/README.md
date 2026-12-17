@@ -1,0 +1,14 @@
+# Marlo & Laura
+
+A Shorts series: narrated 3D cartoon stories about why everyday engineering is the way it is. Marlo has a confident plan;
+the plan is wrong; the narrator explains the real reason. Laura (bridge inspector, engineer) knows why. Neither speaks:
+the narrator tells the story while they act.
+
+- `kit/` · shared by every episode, so the characters stay the same: `chars.js` (Marlo and Laura: looks, rig, poses,
+  expressions, `track()` and `animate()`), `toon.js` (cel shading, outlines, sky, set pieces), `captions.js` (word-by-word
+  captions), `voice.py` (narrator with word timings), fonts.
+- `characters/` · the character sheet (`characters.jpg`), the reference for every episode.
+- `ep01-bridge-gap/` · Ep. 1 "Why Bridges Have Gaps" (45 s): `ep01-bridge-gap.mp4`, `poster.jpg`, `subtitles_en.srt`,
+  `FACTS.md`, `CREDITS`, `TREATMENT.md`; rebuild with `build.sh`.
+
+A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

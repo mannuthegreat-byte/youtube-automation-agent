@@ -1,0 +1,8 @@
+Marlo & Laura · Ep. 1 · Why Bridges Have Gaps
+Original story, characters, set and music written for this channel. All picture and sound made in code.
+
+Narrator voice: Microsoft Edge neural text-to-speech (en-US-BrianNeural) via the edge-tts package. Use of the voice is
+subject to Microsoft's terms of service; check them before monetised publishing.
+Fonts: Lilita One (Juan Montoreano) and Inter (Rasmus Andersson), SIL Open Font License 1.1 (kit/fonts).
+Renderer: three.js (MIT). Outline pass adapted from the lemo-opuscar library's Color-Coded Mechanism demo.
+Render and mux tools: lemo-opuscar (core/render), ffmpeg.
