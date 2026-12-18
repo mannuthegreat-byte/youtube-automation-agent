@@ -14,5 +14,7 @@ the narrator tells the story while they act.
   on the car, a flooded road); same files as Ep. 1.
 - `ep03-at-home/` · Ep. 3 "Laura's Rules: At Home" (62.5 s): four home mistakes (a gas leak at night, an earthquake, a
   sparking toaster, a carbon monoxide alarm), with a cold-open hook; same files as Ep. 1.
+- `ep04-elevator/` · Ep. 4 "The Falling Elevator" (53.5 s): can you jump to survive a falling elevator? (No: speed and
+  free fall); why it won't fall (ropes, governor, safety brakes); the real danger is climbing out of a stuck car.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.
