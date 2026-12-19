@@ -16,5 +16,7 @@ the narrator tells the story while they act.
   sparking toaster, a carbon monoxide alarm), with a cold-open hook; same files as Ep. 1.
 - `ep04-elevator/` · Ep. 4 "The Falling Elevator" (53.5 s): can you jump to survive a falling elevator? (No: speed and
   free fall); why it won't fall (ropes, governor, safety brakes); the real danger is climbing out of a stuck car.
+- `ep05-earbuds/` · Ep. 5 "Silence From Sound" (50.5 s): how noise-cancelling earbuds work (anti-noise, two mics,
+  why quick high sounds get through, why the tip size matters).
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.
