@@ -18,5 +18,7 @@ the narrator tells the story while they act.
   free fall); why it won't fall (ropes, governor, safety brakes); the real danger is climbing out of a stuck car.
 - `ep05-earbuds/` · Ep. 5 "Silence From Sound" (50.5 s): how noise-cancelling earbuds work (anti-noise, two mics,
   why quick high sounds get through, why the tip size matters).
+- `ep06-tracker/` · Ep. 6 "The Bag That Called Home" (56.5 s): how a lost-item tag is found with no GPS, SIM or internet
+  (Bluetooth "I'm here" pings, passing phones relay locked reports, rotating code, anti-stalking alerts).
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

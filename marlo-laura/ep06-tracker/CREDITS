@@ -1,0 +1,8 @@
+Marlo & Laura · Ep. 6 · The Bag That Called Home
+Original story and script (format inspired by narrated 3D "how it really works" explainer Reels; no footage, script or characters used), characters, sets and music written for this channel. All picture and sound made in code. Brand-free: the tracker is a generic "tag".
+
+Narrator voice: Microsoft Edge neural text-to-speech (en-US-BrianNeural) via the edge-tts package. Use of the voice is
+subject to Microsoft's terms of service; check them before monetised publishing.
+Fonts: Lilita One (Juan Montoreano) and Inter (Rasmus Andersson), SIL Open Font License 1.1 (kit/fonts).
+Renderer: three.js (MIT). Outline pass adapted from the lemo-opuscar library's Color-Coded Mechanism demo.
+Render and mux tools: lemo-opuscar (core/render), ffmpeg.
