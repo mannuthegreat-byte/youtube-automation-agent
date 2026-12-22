@@ -20,5 +20,7 @@ the narrator tells the story while they act.
   why quick high sounds get through, why the tip size matters).
 - `ep06-tracker/` · Ep. 6 "The Bag That Called Home" (56.5 s): how a lost-item tag is found with no GPS, SIM or internet
   (Bluetooth "I'm here" pings, passing phones relay locked reports, rotating code, anti-stalking alerts).
+- `ep07-microwave/` · Ep. 7 "Lava Outside, Ice Inside" (52 s): why microwaves heat from the outside in (magnetron,
+  water molecules flipping, a few cm deep, ice, hot spots and the turntable, the door mesh).
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.
