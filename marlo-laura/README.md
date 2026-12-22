@@ -28,5 +28,7 @@ the narrator tells the story while they act.
   real face, 3D map, numbers kept on the phone, eyes-open check, the mask test).
 - `ep10-ears/` · Ep. 10 "Why Your Ears Pop" (50 s): cabin air presses on the eardrum as a plane comes down; swallowing
   opens the tube to the throat, pressures even out, pop. The sweet trick.
+- `ep11-tap/` · Ep. 11 "The Card With No Battery" (54 s): tap-to-pay (the reader's magnetic field powers a wire loop
+  and chip in the card, one-time codes, only works a few cm away).
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

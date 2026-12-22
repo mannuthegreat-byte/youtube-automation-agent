@@ -1,0 +1,55 @@
+1
+00:00:00,200 --> 00:00:03,445
+Marlo's card has no battery. So how does it talk to the machine?
+
+2
+00:00:03,800 --> 00:00:06,358
+Laura tapped her card, and it just paid. Beep.
+
+3
+00:00:06,700 --> 00:00:10,558
+Marlo decided the card must be magic. Laura said it's a coil of wire.
+
+4
+00:00:11,000 --> 00:00:15,033
+Hidden inside the card is a loop of wire, running around the edge, and a tiny chip.
+
+5
+00:00:15,400 --> 00:00:19,176
+The reader sends out an invisible magnetic field, a few centimetres wide.
+
+6
+00:00:19,500 --> 00:00:22,786
+When the card comes close, that field makes electricity flow in the loop.
+
+7
+00:00:23,100 --> 00:00:26,492
+Just enough to wake the chip up, for a split second. No battery needed.
+
+8
+00:00:26,900 --> 00:00:30,084
+The chip answers with a one-time secret code, made just for this payment.
+
+9
+00:00:30,400 --> 00:00:33,764
+Copy it, and it's useless. The next tap needs a brand new code.
+
+10
+00:00:34,100 --> 00:00:37,443
+And because the field is so weak, it only works when you're almost touching.
+
+11
+00:00:37,900 --> 00:00:40,160
+So Marlo held his card up from across the shop.
+
+12
+00:00:40,800 --> 00:00:41,536
+Nothing happened.
+
+13
+00:00:42,000 --> 00:00:46,265
+Then he tried holding it closer, and closer, until he bumped the reader. Beep.
+
+14
+00:00:46,700 --> 00:00:49,645
+He said it was magic again. Laura let him have this one.

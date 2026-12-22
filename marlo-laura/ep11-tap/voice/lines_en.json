@@ -1,0 +1,16 @@
+[
+ {"id": "h0", "text": "Marlo's card has no battery. So how does it talk to the machine?"},
+ {"id": "a1", "text": "Laura tapped her card, and it just paid. Beep."},
+ {"id": "a2", "text": "Marlo decided the card must be magic. Laura said it's a coil of wire."},
+ {"id": "b1", "text": "Hidden inside the card is a loop of wire, running around the edge, and a tiny chip."},
+ {"id": "b2", "text": "The reader sends out an invisible magnetic field, a few centimetres wide."},
+ {"id": "b3", "text": "When the card comes close, that field makes electricity flow in the loop."},
+ {"id": "b4", "text": "Just enough to wake the chip up, for a split second. No battery needed."},
+ {"id": "c1", "text": "The chip answers with a one-time secret code, made just for this payment."},
+ {"id": "c2", "text": "Copy it, and it's useless. The next tap needs a brand new code."},
+ {"id": "c3", "text": "And because the field is so weak, it only works when you're almost touching."},
+ {"id": "e1", "text": "So Marlo held his card up from across the shop."},
+ {"id": "e2", "text": "Nothing happened."},
+ {"id": "e3", "text": "Then he tried holding it closer, and closer, until he bumped the reader. Beep."},
+ {"id": "e4", "text": "He said it was magic again. Laura let him have this one."}
+]
