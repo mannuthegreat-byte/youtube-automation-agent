@@ -24,5 +24,9 @@ the narrator tells the story while they act.
   water molecules flipping, a few cm deep, ice, hot spots and the turntable, the door mesh).
 - `ep08-wings/` · Ep. 8 "Held Up by Thin Air" (52 s): how wings make lift (angle of attack, air shoved down, low pressure
   above), engines only push forward, a jet can glide; the paper-plane fix.
+- `ep09-face/` · Ep. 9 "The Phone That Knows Your Face" (51.8 s): 3D face unlock (infrared dot projector, dots bend on a
+  real face, 3D map, numbers kept on the phone, eyes-open check, the mask test).
+- `ep10-ears/` · Ep. 10 "Why Your Ears Pop" (50 s): cabin air presses on the eardrum as a plane comes down; swallowing
+  opens the tube to the throat, pressures even out, pop. The sweet trick.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

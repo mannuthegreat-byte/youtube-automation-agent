@@ -1,0 +1,59 @@
+1
+00:00:00,200 --> 00:00:04,006
+Marlo's phone knew his face in the pitch dark. But a photo of him couldn't fool it.
+
+2
+00:00:04,600 --> 00:00:07,186
+Marlo thought his phone just looked at a picture of his face.
+
+3
+00:00:07,500 --> 00:00:10,176
+So he held up a photo of himself. It stayed locked.
+
+4
+00:00:10,900 --> 00:00:14,175
+That's because the phone doesn't look for a picture. It measures a shape.
+
+5
+00:00:14,500 --> 00:00:17,399
+A tiny projector shoots out thousands of invisible dots.
+
+6
+00:00:17,800 --> 00:00:23,183
+On a flat photo, the dots stay in neat rows. On a real face, they bend around your nose, cheeks and eyes.
+
+7
+00:00:23,600 --> 00:00:27,248
+A special camera reads the pattern, and builds a 3D map of your face.
+
+8
+00:00:27,600 --> 00:00:29,981
+The dots are infrared light, so it works in the dark.
+
+9
+00:00:30,700 --> 00:00:33,976
+The map becomes numbers, checked against the ones saved when you set it up.
+
+10
+00:00:34,300 --> 00:00:36,387
+Those numbers stay locked inside the phone.
+
+11
+00:00:36,700 --> 00:00:39,127
+It can even check that your eyes are open and looking at it.
+
+12
+00:00:39,900 --> 00:00:41,209
+So Marlo tried a mask.
+
+13
+00:00:41,600 --> 00:00:42,522
+The phone said no.
+
+14
+00:00:43,000 --> 00:00:44,729
+Laura says the mask was an improvement.
+
+15
+00:00:45,100 --> 00:00:46,984
+Marlo is still working out what that means.
