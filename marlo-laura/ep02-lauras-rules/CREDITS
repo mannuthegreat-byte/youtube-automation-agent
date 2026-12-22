@@ -1,8 +1,9 @@
 Marlo & Laura · Ep. 2 · Laura's Rules
 Original story (format inspired by narrated "rules" anthology Shorts; no footage or script used), characters, sets and music written for this channel. All picture and sound made in code.
 
-Narrator voice: Microsoft Edge neural text-to-speech (en-US-BrianNeural) via the edge-tts package. Use of the voice is
-subject to Microsoft's terms of service; check them before monetised publishing.
+Narrator voice: Chatterbox text-to-speech by Resemble AI (open source, MIT licence), default voice, run locally.
+Each line is fitted to the length of a timing guide made with Microsoft Edge neural TTS (en-US-BrianNeural, not heard).
+Chatterbox adds an inaudible Perth watermark to its audio. Word timings for captions: faster-whisper (MIT).
 Fonts: Lilita One (Juan Montoreano) and Inter (Rasmus Andersson), SIL Open Font License 1.1 (kit/fonts).
 Renderer: three.js (MIT). Outline pass adapted from the lemo-opuscar library's Color-Coded Mechanism demo.
 Render and mux tools: lemo-opuscar (core/render), ffmpeg.
