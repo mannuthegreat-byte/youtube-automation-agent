@@ -9,7 +9,8 @@ export LIB
 PY="$LIB/.venv/bin/python"
 SIZE=1080x1920
 mkdir -p "$HERE/out"
-"$PY" "$HERE/kit/voice.py" "$HERE/voice/lines_en.json" "$HERE/voice/en" --voice en-US-BrianNeural --rate +6%
+"$PY" "$HERE/kit/voice.py" "$HERE/voice/lines_en.json" "$HERE/voice/ref" --voice en-US-BrianNeural --rate +6%   # timing guide
+"${CB_PY:-python3}" "$HERE/kit/voice_chatterbox.py" "$HERE/voice/lines_en.json" "$HERE/voice/ref" "$HERE/voice/en"   # Chatterbox narrator
 cd "$LIB"
 node core/render/events.mjs "$HERE" --size $SIZE
 node core/render/video.mjs "$HERE" --fps 24 --size $SIZE --workers 3 --out "$HERE/out/video.mp4"
