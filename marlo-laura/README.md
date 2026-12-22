@@ -7,7 +7,7 @@ the narrator tells the story while they act.
 - `kit/` · shared by every episode, so the characters stay the same: `chars.js` (Marlo and Laura: looks, rig, poses,
   expressions, `track()` and `animate()`), `toon.js` (cel shading, outlines, sky, set pieces), `captions.js` (word-by-word
   captions), `voice.py` (narrator with word timings), `voice_chatterbox.py` (Chatterbox narrator fitted to the
-  `voice.py` timings; used from Ep. 7), fonts.
+  `voice.py` timings; used by every episode), fonts.
 - `characters/` · the character sheet (`characters.jpg`), the reference for every episode.
 - `ep01-bridge-gap/` · Ep. 1 "Why Bridges Have Gaps" (45 s): `ep01-bridge-gap.mp4`, `poster.jpg`, `subtitles_en.srt`,
   `FACTS.md`, `CREDITS`, `TREATMENT.md`; rebuild with `build.sh`.
