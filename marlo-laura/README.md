@@ -31,5 +31,7 @@ the narrator tells the story while they act.
   opens the tube to the throat, pressures even out, pop. The sweet trick.
 - `ep11-tap/` · Ep. 11 "The Card With No Battery" (54 s): tap-to-pay (the reader's magnetic field powers a wire loop
   and chip in the card, one-time codes, only works a few cm away).
+- `ep12-window/` · Ep. 12 "The Tiny Hole in the Plane Window" (53 s): the three panes of a cabin window, the breather
+  hole in the middle pane (outer pane takes the pressure, middle pane is the spare, no fog or frost).
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

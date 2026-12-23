@@ -12,7 +12,7 @@ Short (Shorts can be up to 3 minutes; Ep. 2 and 3 are just over 60 s).
   want one.
 - Playlist: create **"Marlo & Laura"** once and add every episode to it.
 
-**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 11), using Studio's "Schedule" option.
+**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 12), using Studio's "Schedule" option.
 
 ---
 
@@ -297,4 +297,32 @@ Marlo & Laura · Ep. 11
 **Tags**
 ```
 how tap to pay works, contactless card no battery, nfc explained, how contactless payment works, card chip, tech explained, science shorts, marlo and laura
+```
+
+---
+
+## Ep. 12 · `ep12-window/ep12-window.mp4` (53 s)
+
+**Title**
+```
+Why Every Plane Window Has a Tiny Hole ✈️🕳️ #Shorts
+```
+**Description**
+```
+Marlo spotted a tiny hole in his plane window at 30,000 feet, and reached for the tape.
+
+A plane window is really three panes: a thin scratch guard you can touch, then two strong panes with a gap between them.
+The tiny hole is in the middle pane. It lets cabin air into the gap, so the outer pane takes all the pressure and the
+middle pane stays as a spare, strong enough to hold on its own. It also lets damp air move, so the window doesn't fog up
+or frost over.
+
+And the tape? The hole is behind the scratch guard, where it could never reach.
+
+Marlo & Laura · Ep. 12
+
+#Shorts #aviation #airplane #science #howitworks #animation
+```
+**Tags**
+```
+plane window hole, why do airplane windows have holes, airplane window breather hole, how plane windows work, cabin pressure, aviation facts, science shorts, marlo and laura
 ```
