@@ -12,7 +12,7 @@ Short (Shorts can be up to 3 minutes; Ep. 2 and 3 are just over 60 s).
   want one.
 - Playlist: create **"Marlo & Laura"** once and add every episode to it.
 
-**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 12), using Studio's "Schedule" option.
+**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 13), using Studio's "Schedule" option.
 
 ---
 
@@ -325,4 +325,31 @@ Marlo & Laura · Ep. 12
 **Tags**
 ```
 plane window hole, why do airplane windows have holes, airplane window breather hole, how plane windows work, cabin pressure, aviation facts, science shorts, marlo and laura
+```
+
+---
+
+## Ep. 13 · `ep13-jam/ep13-jam.mp4` (54 s)
+
+**Title**
+```
+Why Traffic Jams Happen for No Reason 🚗🚗🚗 #Shorts
+```
+**Description**
+```
+Marlo sat in a traffic jam for 20 minutes: no crash, no roadworks, nothing. Then everyone just sped up again.
+
+Scientists tested it: 22 cars driving round a circle at the same speed, and a jam still appeared. One driver brakes a
+little, the next reacts a moment late and brakes harder, until someone has to stop. The jam then rolls backwards
+against the traffic like a wave, so you can hit it long after its cause is gone.
+
+The fix: leave a big gap and drive smoothly, so the gap soaks up the wave. (Marlo's gap... didn't stay empty.)
+
+Marlo & Laura · Ep. 13
+
+#Shorts #traffic #science #driving #howitworks #animation
+```
+**Tags**
+```
+phantom traffic jam, why traffic jams happen, traffic jam for no reason, stop and go traffic, traffic wave, ring road experiment, driving tips, science shorts, marlo and laura
 ```
