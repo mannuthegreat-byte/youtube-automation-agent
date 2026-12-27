@@ -35,5 +35,7 @@ the narrator tells the story while they act.
   hole in the middle pane (outer pane takes the pressure, middle pane is the spare, no fog or frost).
 - `ep13-jam/` · Ep. 13 "The Traffic Jam From Nowhere" (54 s): phantom traffic jams (the 22-car ring-road test, each
   driver brakes harder, the jam rolls backwards, a big gap and smooth driving soak it up).
+- `ep14-ice/` · Ep. 14 "Why Ice Is Slippery" (51 s): not pressure melting (a car on one skate only melts it at −1 °C);
+  the loose top layer of molecules rolls like ball bearings; walk like a penguin.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

@@ -3,7 +3,8 @@
 # timings for the captions come from faster-whisper; a line whose word count does not match keeps the guide's timings.
 # Needs: pip install chatterbox-tts faster-whisper "setuptools<81" (Python 3.11), and ffmpeg on PATH.
 import sys, os, json, re, subprocess, tempfile, difflib
-import numpy as np, soundfile as sf, torch
+import numpy as np
+import librosa, soundfile as sf, torch
 from chatterbox.tts import ChatterboxTTS
 from faster_whisper import WhisperModel
 
@@ -30,7 +31,8 @@ for L in lines:
             a, b = os.path.join(td, 'a.wav'), os.path.join(td, 'b.wav'); sf.write(a, x, SR)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', a, '-af', f'atempo={r:.5f},apad=whole_dur={d0}', '-t', f'{d0}', '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', b], check=True)
             y, _ = sf.read(b)
-        segs, _ = asr.transcribe(y.astype(np.float32), language='en', word_timestamps=True)
+        # faster-whisper reads a bare array as 16 kHz audio: resample first, or every word time comes out 1.5x too late
+        segs, _ = asr.transcribe(librosa.resample(y.astype(np.float32), orig_sr=24000, target_sr=16000), language='en', word_timestamps=True)
         ws = [w for s in segs for w in s.words]
         sim = difflib.SequenceMatcher(None, norm(text).split(), norm(' '.join(w.word for w in ws)).split()).ratio()
         if best is None or (sim, -abs(r - 1)) > (best[0], -abs(best[1] - 1)): best = (sim, r, y, ws)

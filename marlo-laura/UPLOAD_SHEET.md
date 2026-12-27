@@ -12,7 +12,7 @@ Short (Shorts can be up to 3 minutes; Ep. 2 and 3 are just over 60 s).
   want one.
 - Playlist: create **"Marlo & Laura"** once and add every episode to it.
 
-**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 13), using Studio's "Schedule" option.
+**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 14), using Studio's "Schedule" option.
 
 ---
 
@@ -352,4 +352,31 @@ Marlo & Laura · Ep. 13
 **Tags**
 ```
 phantom traffic jam, why traffic jams happen, traffic jam for no reason, stop and go traffic, traffic wave, ring road experiment, driving tips, science shorts, marlo and laura
+```
+
+---
+
+## Ep. 14 · `ep14-ice/ep14-ice.mp4` (51 s)
+
+**Title**
+```
+Why Is Ice Slippery? It's NOT Your Weight 🧊 #Shorts
+```
+**Description**
+```
+Everyone thinks ice is slippery because your weight melts it. That's wrong.
+
+To melt ice at just −1 °C you'd need about a car's weight on one skate, and ice is still slippery at −20 °C. The real
+reason: the molecules on the very top of the ice have nothing holding them from above, so a layer a few molecules thick
+stays loose, even below freezing. Step on it, and they roll under your feet like tiny ball bearings.
+
+Winter tip: walk like a penguin. Small steps, feet flat, weight over your front foot. (And don't wave.)
+
+Marlo & Laura · Ep. 14
+
+#Shorts #science #ice #winter #mythbusting #animation
+```
+**Tags**
+```
+why is ice slippery, ice slippery explained, pressure melting myth, ice surface layer, premelting, walk like a penguin, winter safety tips, science shorts, marlo and laura
 ```
