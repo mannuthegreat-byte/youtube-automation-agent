@@ -178,8 +178,9 @@ const mTrack = track([
   sit(C.keeps, 'curious', grip, [0, .5]),
   sit(C.touch, 'happy', grip),
   { jump: 1, t: C.out, x: 1.8, z: 1.7, y: 0, face: 60, pose: 'thumbsUp', expr: 'grin', look: [0, 0] },
-  { t: C.reveal + .2, x: 1.8, z: 1.7, face: 85, pose: 'idle', expr: 'shocked', look: [.5, 0] },
-  { t: C.first, x: 1.8, z: 1.7, face: 85, pose: 'shrug', expr: 'annoyed', look: [.5, 0] },
+  { t: C.reveal + .2, x: 3.5, z: 1.7, face: 85, pose: 'idle', expr: 'shocked', look: [.5, 0] },
+  { t: C.first, x: 3.5, z: 1.7, face: 85, pose: 'shrug', expr: 'annoyed', look: [.5, 0] },
+  { t: C.chomp + .5, x: 3.5, z: 1.7, face: 85, pose: 'facepalm', expr: 'annoyed', look: [0, -.3] },
 ]);
 const lTrack = track([
   { t: 0, x: -2.4, z: 2.4, face: 70, pose: 'clipboard', expr: 'neutral', look: [.4, 0] },
@@ -193,7 +194,20 @@ const lTrack = track([
   { jump: 1, t: C.only, x: 300, z: 0, face: 0, pose: 'idle', hat: 0 },
   { jump: 1, t: C.reveal - .3, x: 61.4, z: 1.6, face: -95, pose: 'hold', expr: 'smug', look: [-.4, 0], hat: 0 },
   { t: C.first, x: 61.4, z: 1.6, face: -95, pose: 'hold', expr: 'grin', look: [-.4, 0], hat: 0 },
+  { t: C.munch, x: 61.4, z: 1.6, face: -95, pose: 'hold', expr: 'smug', look: [-.4, 0], hat: 0, fn: (dt, P) => { const k = ss(clamp(dt / .5)); P.armFwdL = lerp(P.armFwdL, 1.5, k); P.elbowL = lerp(P.elbowL, 2.0, k); P.armOutL = lerp(P.armOutL, .3, k); } },
+  { t: C.chomp + .4, x: 61.4, z: 1.6, face: -95, pose: 'hold', expr: 'happy', look: [-.4, 0], hat: 0, blend: .5 },
 ]);
+
+// dizzy stars round Marlo's head, sweat drops while he cranks, Laura's pizza slice
+const starShape = new THREE.Shape(); for (let k = 0; k < 10; k++) { const r = k % 2 ? .045 : .11, a = Math.PI / 2 + k * Math.PI / 5; k ? starShape.lineTo(r * Math.cos(a), r * Math.sin(a)) : starShape.moveTo(r * Math.cos(a), r * Math.sin(a)); }
+const stars = new THREE.Group(); stars.position.y = .36; M.head.add(stars);
+for (let k = 0; k < 5; k++) { const a = k * TAU / 5; const m = mesh(new THREE.ExtrudeGeometry(starShape, { depth: .03, bevelEnabled: false }), YEL, [.36 * Math.cos(a), .03 * Math.sin(3 * a), .36 * Math.sin(a)], stars); m.rotation.y = -a; }
+const sweat = []; for (let k = 0; k < 4; k++) { const m = mesh(new THREE.SphereGeometry(.035, 10, 8), '#6EC3F0', [0, 0, 0], M.head); m.scale.set(.8, 1.3, .8); sweat.push({ m, a: (k % 2 ? 1 : -1) * (.7 + .25 * k), ph: k * .27 }); }
+const slice = new THREE.Group(); La.arms.L.hand.add(slice); slice.position.set(0, -.02, .06);
+{ const tri = new THREE.BufferGeometry().setFromPoints([v3(-.09, 0, 0), v3(.09, 0, 0), v3(0, .26, 0)]); tri.computeVertexNormals();
+  mesh(tri, new THREE.MeshToonMaterial({ color: '#F2C230', side: THREE.DoubleSide, gradientMap: toon('#F2C230').gradientMap }), [0, 0, 0], slice);
+  mesh(cyl(.025, .2, 8).rotateZ(Math.PI / 2), '#D08A3C', [0, 0, .005], slice);
+  for (const [x, y] of [[-.025, .06], [.02, .13]]) mesh(new THREE.CylinderGeometry(.022, .022, .01, 12).rotateX(Math.PI / 2), RED, [x, y, .006], slice); }
 
 // ── motion
 const rotRate = t => 7.2 * ss(seg(t, C.spinUp, C.spinUp + 1.2)) * (1 + .05 * ss(seg(t, C.faster, C.faster + 1.6)) * (1 - ss(seg(t, C.heavy, C.heavy + 1)))) * (1 - .6 * ss(seg(t, C.touch + 1, FULL)));
@@ -214,7 +228,7 @@ const noseAt = t => deg(-11) * ss(seg(t, C.go - .2, C.go + 1.2)) * (1 - ss(seg(t
 const rollAt = t => deg(-26) * eo(seg(t, C.roll, C.roll + 1.0)) * (1 - ss(seg(t, C.even, C.even + 1.0)));
 const collAt = t => 4 + 12 * ss(seg(t, C.tilt, C.tilt + 1.0)) - 5 * ss(seg(t, C.only + 1, C.only + 2)) - 6 * ss(seg(t, C.dies + .2, C.dies + .8)) + 12 * ss(seg(t, C.flare, C.flare + 1)) - 12 * ss(seg(t, C.touch + .4, C.touch + 1.4));
 const cycAt = t => 9 * ss(seg(t, C.cyclic, C.cyclic + 1.2)) * (1 - ss(seg(t, C.dies, C.fall)));
-const tiltAt = t => 9 * ss(seg(t, C.cyclic + .4, C.cyclic + 1.8)) * (1 - ss(seg(t, C.dies, C.fall)));
+const tiltAt = t => 12 * ss(seg(t, C.cyclic + .4, C.cyclic + 1.8)) * (1 - ss(seg(t, C.dies, C.fall)));
 const flapAt = t => 11 * ss(seg(t, C.flap, C.flap + 1.0)) * (1 - ss(seg(t, C.dies, C.fall)));
 const dissAt = t => ss(seg(t, C.adv - .4, C.adv + .2)) * (1 - ss(seg(t, C.flap + .4, C.even + .3)));
 const built = (t, a) => 1 - eo(seg(t, a - .35, a));   // drop-in height factor
@@ -225,15 +239,16 @@ const SH = [
   { t0: C.nothing, p0: [2.9, 1.75, 2.7], p1: [2.7, 1.7, 2.5], l0: [.1, 1.75, 0], l1: [.1, 1.75, 0], fov: 40 },
   { t0: C.bigger, p0: [7.4, 3.4, 11], p1: [7.0, 3.6, 10.4], l0: [-1.2, 2.0, 0], l1: [-1.2, 2.2, 0], fov: 46 },
   { t0: C.takeoff - .2, p0: [6.6, 1.3, 10], p1: [6.9, 1.3, 9.6], l0: [-1.2, 2.9, .6], l1: [-1.2, 3.6, .6], fov: 48 },
+  { t0: C.spin + .9, rel: 2, p0: [2.9, 2.3, .55], p1: [2.7, 2.25, .5], l0: [.27, 1.85, 0], l1: [.27, 1.85, 0], fov: 40 },
   { t0: SEG.B, rel: 1, p0: [-.3, 15.5, 2.0], p1: [-.3, 15.0, 1.8], l0: [-.6, 1.5, 0], l1: [-.6, 1.5, 0], fov: 46 },
   { t0: C.fix, p0: [3.4, 3.4, 12.5], p1: [3.0, 3.6, 12], l0: [-2.6, 3.0, 0], l1: [-2.6, 3.0, 0], fov: 48 },
-  { t0: C.climb, rel: 1, p0: [3.3, 1.9, 1.3], p1: [3.1, 1.95, 1.2], l0: [.1, 1.8, 0], l1: [.1, 1.85, 0], fov: 40 },
+  { t0: C.climb, rel: 1, p0: [4.7, 2.35, .95], p1: [4.4, 2.4, .9], l0: [-.1, 1.95, 0], l1: [-.1, 2.0, 0], fov: 42 },
   { t0: C.heavy - .2, rel: 1, p0: [3.0, 4.2, 5.4], p1: [2.8, 4.1, 5.0], l0: [-.4, 2.6, 0], l1: [-.4, 2.6, 0], fov: 44 },
-  { t0: C.steady, rel: 1, p0: [3.6, 2.4, 2.9], p1: [3.3, 2.45, 2.7], l0: [-.4, 2.6, 0], l1: [-.4, 2.6, 0], fov: 44 },
+  { t0: C.steady, rel: 1, p0: [4.8, 3.7, 1.7], p1: [4.5, 3.75, 1.6], l0: [-.4, 2.5, 0], l1: [-.4, 2.5, 0], fov: 46 },
   { t0: C.up - .4, p0: [8, 2.4, 15], p1: [8, 6, 17], l0: [-.6, 4, 0], l1: [-.6, 15, 0], fov: 48 },
   { t0: SEG.C, rel: 1, p0: [-5.2, 3.0, 4.2], p1: [-5.4, 3.1, 4.0], l0: [8, -1.8, -1.2], l1: [8, -1.8, -1.2], fov: 46 },
-  { t0: C.only + 3.3, rel: 1, p0: [-.2, 3.7, 10.5], p1: [-.4, 3.6, 9.8], l0: [-.6, 2.4, 0], l1: [-.6, 2.4, 0], fov: 42 },
-  { t0: C.disc - .3, rel: 1, p0: [1.4, 3.0, 2.4], p1: [1.6, 3.1, 2.6], l0: [-.55, 2.6, 0], l1: [-.55, 2.6, 0], fov: 40 },
+  { t0: C.only + 3.3, rel: 1, p0: [-.4, 4.4, 17.5], p1: [-.6, 4.3, 16.8], l0: [-.6, 2.6, 0], l1: [-.6, 2.6, 0], fov: 42 },
+  { t0: C.disc - .3, rel: 1, p0: [3.0, 3.7, 4.8], p1: [3.2, 3.75, 5.0], l0: [-.55, 2.65, 0], l1: [-.55, 2.65, 0], fov: 30 },
   { t0: C.go + .1, rel: 1, p0: [6, 2.6, 9.5], p1: [5, 2.6, 9.5], l0: [-.8, 2.2, 0], l1: [-.8, 2.2, 0], fov: 46 },
   { t0: C.fly, rel: 1, p0: [-6.5, 3.8, 8.5], p1: [-6.0, 3.6, 8.6], l0: [-.6, 1.9, 0], l1: [-.6, 1.9, 0], fov: 46 },
   { t0: C.adv - .3, rel: 1, p0: [-6.8, 5.8, 5.5], p1: [-6.6, 5.9, 5.9], l0: [-.4, 2.4, .4], l1: [-.4, 2.4, .4], fov: 46 },
@@ -243,6 +258,7 @@ const SH = [
   { t0: C.fall, p0: [46, 10, 22], p1: [52, 3.0, 20], l0: [48, 12, 0], l1: [57, 2.4, 0], fov: 48 },
   { t0: C.auto, p0: [63.5, 2.4, 9.5], p1: [63.0, 2.3, 9.0], l0: [56.4, 2.0, 0], l1: [56.4, 2.0, 0], fov: 46 },
   { t0: C.reveal, p0: [59.7, 2.3, 12.2], p1: [59.85, 2.2, 11.6], l0: [59.85, 1.4, 1.6], l1: [59.85, 1.4, 1.6], fov: 46 },
+  { t0: C.munch - .3, p0: [60.5, 1.8, 6.4], p1: [60.6, 1.75, 6.0], l0: [60.7, 1.35, 1.6], l1: [60.7, 1.35, 1.6], fov: 42 },
 ];
 SH.forEach((s, i) => s.t1 = SH[i + 1] ? SH[i + 1].t0 : FULL);
 const V = (a, b, k) => v3(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
@@ -264,7 +280,7 @@ const L = {
   tilt: big('TILT EVERY BLADE', 300), bite: el('pt', 'MORE BITE = MORE LIFT', 'background:#C9A227'), upgo: big('UP HE GOES! ⬆', 300, true, 88),
   only: big('ONLY UP… ⬆', 300), pizza: el('pt', '🍕 PIZZA', 'background:#E5483B;font-size:52px'),
   back: el('pt', 'BACK: TILT MORE', 'background:#E0882A'), front: el('pt', 'FRONT: TILT LESS', 'background:#2C6FB8'), every: big('EVERY SINGLE SPIN 🔄', 300, false, 78),
-  disc: el('pt', 'TILTING DISC', 'background:#8E7CE0'), fwd: big('FORWARD! ➡', 300, true, 92),
+  dips: el('pt', 'FRONT DIPS ⬇', 'background:#2C6FB8'), disc: el('pt', 'TILTING DISC', 'background:#8E7CE0'), fwd: big('FORWARD! ➡', 300, true, 92),
   roll: big('ROLLING OVER! 😱', 300, false, 88),
   adv: el('pt', 'INTO THE WIND: MORE LIFT', 'background:#E5483B'), ret: el('pt', 'LESS LIFT', 'background:#5B6575'),
   hingeL: el('pt', 'HINGE', 'background:#C9A227'), level: big('LIFT EVENS OUT ✅', 300, true, 80),
@@ -299,7 +315,7 @@ const EV = [];
   for (const t of [C.blades, C.body, C.push, C.tooSlow, C.heavy, C.bite, C.pizza, C.back, C.front, C.disc, C.adv, C.more, C.flap, C.updraft]) add('pop', t);
   for (const [t] of banners) add('banner', t);
   for (const t of [C.heli, C.still, C.up, C.go, C.even, C.heliLine]) add('ding', t);
-  add('gasp', C.roll); add('sting', C.walked + .2);
+  add('gasp', C.roll); add('sting', C.walked + .2); add('chomp', C.chomp); add('twinkle', C.spin + .4);
   EV.sort((a, b) => a.t - b.t);
 }
 window.EV = EV; window.DUR = FULL; window.TEXTS = lines;
@@ -326,7 +342,7 @@ function render(t) {
   // rotor, swashplate, blades (azimuth φ in the body: 0 over the nose, sin φ < 0 on the right = advancing)
   const ra = tab(ROT, t) - yaw; rotor.rotation.y = ra; swUp.rotation.y = ra; trot.rotation.z = -tab(TROT, t);
   const th0 = collAt(t), Cy = cycAt(t), T = tiltAt(t), F = flapAt(t), D = dissAt(t);
-  swLo.rotation.z = deg(-Cy * .5);
+  swLo.rotation.z = deg(-Cy * .9);
   const cone = 1.5 + .2 * th0, RC = new THREE.Color(RED), BC = new THREE.Color(BLADE);
   for (const b of blades) {
     const phi = ra + b.i * TAU / NB, c = Math.cos(phi), s = Math.sin(phi);
@@ -361,9 +377,17 @@ function render(t) {
   animate(M, mTrack, t); animate(La, lTrack, t);
   La.root.visible = Math.abs(La.root.position.x - 300) > 1; boxes.visible = t >= C.reveal - .4;
   scene.updateMatrixWorld(true);
+  if (t >= C.munch) { const hp = La.arms.L.hand.getWorldPosition(v3(0, 0, 0)), mp = La.head.getWorldPosition(v3(0, 0, 0)).add(v3(-.3, .02, 0));
+    const q = new THREE.Quaternion().setFromUnitVectors(_up, mp.sub(hp).normalize()), pq = La.arms.L.hand.getWorldQuaternion(new THREE.Quaternion());
+    slice.quaternion.copy(pq.invert().multiply(q)); }
+  slice.visible = t >= C.munch + .1; slice.scale.setScalar(t >= C.chomp ? 1.3 : 1.8);
+  { const on = ss(seg(t, C.spin + .3, C.spin + .8)) * (1 - ss(seg(t, C.fix + 1.0, C.fix + 1.5))); stars.visible = on > .01; stars.scale.setScalar(on); stars.rotation.y = t * 5; }
+  sweat.forEach(w => { const u = ((t - C.faster) * 1.6 + w.ph) % 1, on = t > C.faster && t < C.heavy + .6; w.m.visible = on;
+    if (on) { w.m.position.set(.22 * Math.sin(w.a) * (1 + u), .12 + .25 * u - .5 * u * u, .1 + .12 * Math.cos(w.a) * u); w.m.scale.set(.8 * (1 - u * .5), 1.3 * (1 - u * .5), .8); } });
+  scene.updateMatrixWorld(true);
   // camera
   const s = SH.findLast(x => t >= x.t0), u = clamp((t - s.t0) / (s.t1 - s.t0)), ek = ss(u);
-  const Pc = V(s.p0, s.p1, ek), Lk = V(s.l0, s.l1, ek); if (s.rel) { Pc.add(Hh.position); Lk.add(Hh.position); }
+  const Pc = V(s.p0, s.p1, ek), Lk = V(s.l0, s.l1, ek); if (s.rel === 2) { Hh.localToWorld(Pc); Hh.localToWorld(Lk); } else if (s.rel) { Pc.add(Hh.position); Lk.add(Hh.position); }
   camera.fov = s.fov || 40; camera.position.copy(Pc); camera.lookAt(Lk); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   S.focusShadow(Hh.position.x, 0);
 
@@ -378,8 +402,9 @@ function render(t) {
   pop(L.faster, t, C.faster, C.heavy); pop(L.slow, t, C.tooSlow, C.heavy); pin(L.heavy, t, C.heavy, C.steady, wp(Hh, v3(MX + 2.6, HUBY + .1, 2.4)), 0, -60);
   pop(L.tilt, t, C.tilt, C.up); pin(L.bite, t, C.bite, C.up, wp(Hh, v3(MX, HUBY + 1.8, 0)), 0, -40); pop(L.upgo, t, C.up, C.only);
   pop(L.only, t, C.only + .2, C.cyclic - 1); pin(L.pizza, t, C.pizza, C.only + 3.3, wp(roofSign, v3(0, 2.6, 0)), 0, -110);
-  pin(L.back, t, C.back, C.disc - .3, wp(Hh, v3(MX - 4.3, HUBY + .7, 0)), 0, -60); pin(L.front, t, C.front, C.disc - .3, wp(Hh, v3(MX + 4.3, HUBY - .5, 0)), 0, 60);
+  pin(L.back, t, C.back, C.disc - .3, wp(Hh, v3(MX - 3.4, HUBY + .6, 0)), 0, -70); pin(L.front, t, C.front, C.disc - .3, wp(Hh, v3(MX + 3.4, HUBY - .5, 0)), 0, -70);
   pop(L.every, t, C.every, C.disc - .3);
+  pin(L.dips, t, C.cyclic + 1.6, C.every, wp(Hh, v3(MX + 3.4, HUBY - .7, 0)), 0, 80);
   pin(L.disc, t, C.disc, C.go + .1, wp(Hh, v3(MX, 2.6, .3)), 0, 160); pop(L.fwd, t, C.go, C.roll - .2);
   pop(L.roll, t, C.roll, C.adv - .3);
   pin(L.adv, t, C.adv, C.hinge - .3, wp(Hh, v3(MX, HUBY + .4, 3.4)), 0, -60); pin(L.ret, t, C.more, C.hinge - .3, wp(Hh, v3(MX, HUBY + .4, -3.4)), 0, -60);

@@ -129,6 +129,11 @@ for e in EV:
     elif k == 'bang': add(fol, bang(), t, 1)
     elif k == 'updraft': add(fol, updraft(d), t, 1)
     elif k == 'thud': add(fol, thud(), t, 1)
+    elif k == 'chomp':
+        d0 = .25; x = t_(d0); add(fol, bp(noise(d0), 1200, 6000)*(rng.random(len(x)) > .6)*np.exp(-x/.07)*.9, t, 1)
+    elif k == 'twinkle':
+        for j, n in enumerate([96, 100, 103, 100, 96, 100]):
+            x = t_(.4); add(fol, np.sin(2*np.pi*mtof(n)*x)*np.exp(-x/.12)*.05, t + j*.35, 1, .3*(-1)**j)
     elif k == 'gasp': add(fol, gasp(), t, 1)
     elif k == 'ding': add(fol, ding(), t, 1, .3)
     elif k in ('tick', 'pop', 'banner'): add(fol, pop(.5), t, .6)
