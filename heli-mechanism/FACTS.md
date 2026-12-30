@@ -1,0 +1,17 @@
+# Facts behind the script
+
+The script was supplied by the channel owner. The helicopter is fictional (a light, single-engine helicopter with a three-blade
+main rotor drawn for this film); its numbers are typical, not one model's spec.
+
+| Line / screen | Claim | Basis |
+|---|---|---|
+| s2–s3 | With only a main rotor, the body turns the other way. | Newton's third law: the engine applies torque to the rotor through the mast, and the reaction torque acts on the fuselage. The film's rotor turns counter-clockwise seen from above, so the body yaws clockwise. The yaw rate on screen is illustrative. |
+| s4 | A small tail rotor pushes sideways to stop it. | The tail rotor's sideways thrust times the tail's length makes a counter-torque. Here it pushes the tail to the right (air blown left), as on helicopters whose rotor turns counter-clockwise. |
+| s5 | Speeding the rotor up is too slow; the blades are heavy. | Rotor speed is kept nearly constant in flight (typically within a few percent); the rotor's inertia is large, and the engine and drivetrain are designed for one speed. |
+| s6, readout | Climb by keeping the speed steady and raising every blade's pitch (collective): 4° → 10°; lift ÷ weight 1.00 → 1.10. | Collective pitch changes all blades together. The pitch values are typical of hover/climb; lift ÷ weight is illustrative. |
+| s7 | To go forward, each blade pitches more at the back and less at the front, every turn. | Cyclic pitch changes each blade's pitch once per revolution, so the rotor disc tilts the way you want to go. **Simplified on purpose:** because a spinning blade responds about a quarter turn (90°) after the pitch change (phase lag), real controls put the highest pitch about 90° before the point where the blade should rise. The film shows the result — the disc high at the back, low at the front — and draws the pitch at the back, as the script says; it does not animate the quarter-turn lag. |
+| s8 | A tilting disc under the blades does it. | The swashplate: a stationary ring tilted by the pilot's controls and a rotating ring above it, linked to each blade's pitch horn by a pitch link. |
+| s9–s10 | In forward flight one side's blades meet the air faster, make more lift, and the helicopter rolls. | Dissymmetry of lift: the advancing blade's airspeed is rotor speed plus flight speed, the retreating blade's is rotor speed minus it. With the rotor counter-clockwise, the advancing side is the right. The roll on screen is illustrative in size. |
+| s11 | Let the blades flap up and down and the lift evens out. | Flapping hinges (or flexible hubs): the advancing blade rises, which lowers its angle of attack; the retreating blade falls, which raises it. **Simplified:** the film shows each blade flapped up on the advancing side; in reality the largest flap-up comes about a quarter turn later, over the nose, for the same phase-lag reason as above. |
+| s12–s13 | With the engine dead, air rushing up through the rotor keeps it turning; the pilot uses that spin to land softly. | Autorotation: a freewheel unit disconnects the stopped engine; the pilot lowers collective so the upward airflow drives the rotor, then flares and raises collective near the ground, spending the rotor's stored energy to cushion the landing. Rotor speed is held in its normal range (shown 400 rpm). The tail rotor stays geared to the main rotor. |
+| Fig. lines | Rotors shown 15× slower. | A 400 rpm main rotor and a ~2,400 rpm tail rotor would alias at 24 fps. |
