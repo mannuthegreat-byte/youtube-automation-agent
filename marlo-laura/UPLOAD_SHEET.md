@@ -12,7 +12,7 @@ Short (Shorts can be up to 3 minutes; Ep. 2 and 3 are just over 60 s).
   want one.
 - Playlist: create **"Marlo & Laura"** once and add every episode to it.
 
-**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 15), using Studio's "Schedule" option.
+**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 16), using Studio's "Schedule" option.
 
 ---
 
@@ -406,4 +406,31 @@ Marlo & Laura · Ep. 15
 **Tags**
 ```
 how a helicopter works, how helicopters fly, tail rotor, swashplate, cyclic and collective, autorotation, helicopter engineering, science shorts, marlo and laura
+```
+
+---
+
+## Ep. 16 · `ep16-sub/ep16-sub.mp4` (74 s)
+
+**Title**
+```
+How a Submarine Works (One Problem at a Time) 🌊 #Shorts
+```
+**Description**
+```
+Marlo wants to meet an octopus. So he seals a steel tube and drops it in the ocean. It floats. A seagull moves in.
+
+So he fixes it, one problem at a time: tanks of seawater to sink (and sink, and sink), compressed air to come back up
+(a little too far), a round hull so the ocean can't crush it, batteries or a reactor because engines need air, sonar
+because it's dark, and oxygen made from the water itself.
+
+Laura went snorkeling. The octopus lives under the dock.
+
+Marlo & Laura · Ep. 16
+
+#submarine #howitworks #science #engineering #shorts
+```
+**Tags**
+```
+how a submarine works, how submarines dive, ballast tanks, submarine hull pressure, sonar explained, submarine oxygen electrolysis, science shorts, marlo and laura
 ```

@@ -40,5 +40,8 @@ the narrator tells the story while they act.
 - `ep15-heli/` · Ep. 15 "How a Helicopter Is Built" (74 s, script by the channel owner): Marlo goes from a ceiling fan
   on a garden chair to a helicopter, one problem at a time (torque and tail rotor, collective, cyclic and the swashplate,
   dissymmetry of lift and flapping hinges, autorotation). Laura walks to the pizza place and gets there first.
+- `ep16-sub/` · Ep. 16 "How a Submarine Works" (74 s, script by the channel owner): Marlo goes from a sealed steel
+  tube (it floats, a seagull moves in) to a submarine (ballast tanks, compressed air, a round hull, batteries or a reactor,
+  sonar, oxygen from water). Laura went snorkelling; the octopus lives under the dock.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.
