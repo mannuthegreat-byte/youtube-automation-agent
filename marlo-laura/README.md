@@ -37,5 +37,8 @@ the narrator tells the story while they act.
   driver brakes harder, the jam rolls backwards, a big gap and smooth driving soak it up).
 - `ep14-ice/` · Ep. 14 "Why Ice Is Slippery" (51 s): not pressure melting (a car on one skate only melts it at −1 °C);
   the loose top layer of molecules rolls like ball bearings; walk like a penguin.
+- `ep15-heli/` · Ep. 15 "How a Helicopter Is Built" (74 s, script by the channel owner): Marlo goes from a ceiling fan
+  on a garden chair to a helicopter, one problem at a time (torque and tail rotor, collective, cyclic and the swashplate,
+  dissymmetry of lift and flapping hinges, autorotation). Laura walks to the pizza place and gets there first.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

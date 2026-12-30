@@ -12,7 +12,7 @@ Short (Shorts can be up to 3 minutes; Ep. 2 and 3 are just over 60 s).
   want one.
 - Playlist: create **"Marlo & Laura"** once and add every episode to it.
 
-**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 14), using Studio's "Schedule" option.
+**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 15), using Studio's "Schedule" option.
 
 ---
 
@@ -379,4 +379,31 @@ Marlo & Laura · Ep. 14
 **Tags**
 ```
 why is ice slippery, ice slippery explained, pressure melting myth, ice surface layer, premelting, walk like a penguin, winter safety tips, science shorts, marlo and laura
+```
+
+---
+
+## Ep. 15 · `ep15-heli/ep15-heli.mp4` (74 s)
+
+**Title**
+```
+How a Helicopter Is Built (One Problem at a Time) 🚁
+```
+**Description**
+```
+Marlo wants pizza. Marlo wants to fly. So he tapes a ceiling fan to a garden chair. Nothing.
+
+So he builds a helicopter, one problem at a time: the cabin spins (fix: a tail rotor), it won't climb (fix: tilt every
+blade steeper), it only goes up (fix: a tilting disc under the blades), it rolls over (fix: blades that flap), and then
+the engine dies (the falling air keeps the blades spinning, and that spin lands him softly).
+
+Laura walked. She got there first.
+
+Marlo & Laura · Ep. 15
+
+#helicopter #howitworks #science #engineering #shorts
+```
+**Tags**
+```
+how a helicopter works, how helicopters fly, tail rotor, swashplate, cyclic and collective, autorotation, helicopter engineering, science shorts, marlo and laura
 ```
