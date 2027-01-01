@@ -171,7 +171,7 @@ const spark = []; for (let k = 0; k < 14; k++) { const a = k * TAU / 14; spark.p
 // poofs (world)
 const puffM = toon('#FFFFFF');
 const POOFS = [[C.reset, v3(0, 1.1, .2), 3.2], [C.box, v3(0, 1.0, .4), 2.4], [C.ice, v3(0, .45, .2), .6], [C.food, v3(0, .9, .3), 1.4], [C.forget, v3(.2, .3, .9), 1.8],
-  [C.pipes, v3(0, 1.8, -.3), 1.1], [C.comp, v3(0, .35, -.85), 1.2], [C.coils, v3(0, 1.4, -.75), 1.9], [C.tube, v3(.72, 1.35, -.6), .9], [C.peng, v3(-.22, 1.35, .05), .8], [C.heater, v3(0, 1.56, -.3), .8]];
+  [C.pipes, v3(0, 1.8, -.3), 1.1], [C.comp, v3(0, .35, -.85), 1.2], [C.coils, v3(0, 1.4, -.75), 1.9], [C.tube, v3(.72, 1.35, -.6), .9], [C.heater, v3(0, 1.56, -.3), .8]];
 const poofs = POOFS.map(([t, p, s]) => { const g = new THREE.Group(); g.position.copy(p); g.scale.setScalar(s); scene.add(g); const parts = [];
   for (let k = 0; k < 7; k++) { const a = k * TAU / 7; parts.push({ m: mesh(sph(.2, 12, 8), puffM, [0, 0, 0], g), d: v3(Math.cos(a), .4 + .3 * Math.sin(k * 2), Math.sin(a)) }); }
   return { t, g, parts }; });
@@ -207,7 +207,7 @@ const mTrack = track([
   { t: C.milk - .3, pose: 'hold', expr: 'neutral', fn: drink },
   { t: C.milk + .45, pose: 'hold', expr: 'annoyed', fn: drink },
   { t: C.puddle, pose: 'idle', expr: 'shocked', look: [-.3, -.5] },
-  { t: C.duck, face: 70, pose: 'crossed', expr: 'annoyed', look: [-.4, -.2] },
+  { t: C.duck, face: 40, pose: 'idle', expr: 'worried', look: [-.2, -.4] },
   { t: C.forget, face: 20, pose: 'shrug', expr: 'smug' },
   { t: C.bottle - .2, pose: 'hold', expr: 'grin', look: [0, -.3] },
   { t: C.freezing, pose: 'hold', expr: 'curious', look: [0, -.3] },
@@ -222,8 +222,8 @@ const mTrack = track([
   { t: C.hum, pose: 'idle', expr: 'happy', face: 100 },
   { t: C.hot, face: 100, pose: 'panic', expr: 'shocked' },
   { t: C.radiator, face: 110, pose: 'shrug', expr: 'annoyed' },
-  { t: C.smores - .5, x: -1.4, z: -.95, face: 62, pose: 'crouchReach', expr: 'grin' },
-  { t: SEG.D - .2, pose: 'crouchReach', expr: 'happy' },
+  { t: C.smores - .5, x: -1.4, z: -.95, face: 62, pose: 'point', expr: 'curious' },
+  { t: SEG.D - .2, pose: 'point', expr: 'curious' },
   { t: C.outside, x: -1.7, z: -1.2, face: 72, pose: 'point', expr: 'grin' },
   { t: C.dump + .6, pose: 'panic', expr: 'shocked' },
   { t: C.liquid, pose: 'thumbsUp', expr: 'happy' },
@@ -235,7 +235,7 @@ const mTrack = track([
   { t: C.did - .2, x: -1.2, z: 1.25, face: 30, pose: 'thumbsUp', expr: 'grin' },
   { t: C.frost, face: 150, pose: 'idle', expr: 'curious' },
   { t: C.blocks, pose: 'shrug', expr: 'worried' },
-  { t: C.peng, pose: 'panic', expr: 'shocked' },
+  { t: C.peng, pose: 'idle', expr: 'curious' },
   { t: C.heater, pose: 'point', expr: 'grin' },
   { t: C.off, face: 30, pose: 'thumbsUp', expr: 'happy' },
   { t: C.notice, pose: 'idle', expr: 'smug' },
@@ -244,26 +244,21 @@ const mTrack = track([
   { t: C.dopen + .6, x: .1, z: 1.55, face: 180, pose: 'idle', expr: 'happy', fn: wide },
   { t: C.nope, pose: 'idle', expr: 'annoyed' },
   { t: C.hotter, pose: 'shrug', expr: 'worried' },
-  { t: C.hit, pose: 'panic', expr: 'shocked', look: [0, .2] },
+  { t: C.hit, pose: 'idle', expr: 'worried', look: [0, .2] },
   { t: C.ask - .3, x: 1.1, z: 1.8, face: 200, pose: 'idle', expr: 'curious', look: [-.3, -.1] },
-  { t: C.palm, face: 20, pose: 'facepalm', expr: 'annoyed' },
+  { t: C.palm, face: 20, pose: 'thumbsUp', expr: 'happy' },
 ]);
 const lTrack = track([
   { t: 0, x: -2.2, z: .5, face: 70, pose: 'handsHips', expr: 'smug', look: [.3, 0] },
   { t: C.heat, pose: 'crossed', expr: 'smug' },
   { t: C.box, x: -2.2, z: .5, face: 70, pose: 'clipboard', expr: 'neutral' },
   { t: C.done, pose: 'clipboard', expr: 'smug' },
-  { t: C.duck - 1.2, pose: 'idle', expr: 'neutral' },
-  { t: C.duck - .1, x: .3, z: 1.8, face: 30, pose: 'hold', expr: 'grin' },
-  { t: C.duck + .4, pose: 'handsHips', expr: 'smug' },
+  { t: C.puddle, pose: 'idle', expr: 'worried', look: [0, -.4] },
   { jump: 1, t: C.forget + .3, x: 300, z: 0, pose: 'idle' },
-  { jump: 1, t: C.hum - .2, x: 2.85, z: -2.7, face: 305, pose: 'crossed', expr: 'annoyed' },
-  { t: C.smores + .3, pose: 'facepalm', expr: 'annoyed' },
-  { jump: 1, t: SEG.D, x: 300, z: 0 },
-  { jump: 1, t: C.ask - .8, x: -2.7, z: 2.2, face: 95, pose: 'idle', expr: 'neutral' },
-  { t: C.dclose - .3, x: -1.15, z: 2.05, face: 118, pose: 'idle', expr: 'annoyed' },
-  { t: C.dclose, pose: 'pour', expr: 'annoyed' },
-  { t: C.palm, face: 30, pose: 'handsHips', expr: 'smug' },
+  { jump: 1, t: C.dclose - 1.6, x: -2.7, z: 2.2, face: 95, pose: 'idle', expr: 'neutral' },
+  { t: C.dclose - .3, x: -1.15, z: 2.05, face: 118, pose: 'idle', expr: 'neutral' },
+  { t: C.dclose, pose: 'pour', expr: 'neutral' },
+  { t: C.palm, face: 30, pose: 'clipboard', expr: 'smug' },
 ]);
 
 // ── shots (world)
@@ -302,7 +297,6 @@ const SH = [
   { t0: C.hotday, p0: [2.4, 1.7, 4.6], p1: [2.2, 1.65, 4.3], l0: [.1, 1.15, .6], l1: [.1, 1.15, .6], fov: 46 },
   { t0: C.dopen + .6, p0: [-.25, 1.5, .3], p1: [-.2, 1.48, .25], l0: [.1, 1.35, 1.6], l1: [.1, 1.35, 1.6], fov: 52 },
   { t0: C.never - .2, p0: [4.0, 2.2, 1.8], p1: [4.2, 2.3, 1.9], l0: [0, 1.45, .6], l1: [0, 1.45, .6], fov: 52 },
-  { t0: C.ask - .2, p0: [.3, 1.55, 2.3], p1: [.25, 1.5, 2.1], l0: [-.2, 1.37, 0], l1: [-.2, 1.37, 0], fov: 40 },
   { t0: C.dclose - .6, p0: [1.6, 1.8, 5.6], p1: [1.4, 1.75, 5.2], l0: [-.3, 1.1, .9], l1: [-.3, 1.1, .9], fov: 48 },
 ];
 SH.forEach((s, i) => s.t1 = SH[i + 1] ? SH[i + 1].t0 : FULL);
@@ -312,25 +306,26 @@ const el = (cls, html, css = '') => { const d = document.createElement('div'); d
 const st = document.createElement('style'); st.textContent = `.ban{position:absolute;left:50%;top:200px;font:400 66px/1 "Lilita";color:#fff;background:#2C6FB8;border:9px solid #221B18;border-radius:60px;padding:22px 46px 18px;white-space:nowrap}
 .tag{position:absolute;left:0;right:0;top:470px;text-align:center}.tag span{display:inline-block;font:400 56px/1 "Lilita";color:#221B18;background:#FFD23F;border:8px solid #221B18;border-radius:20px;padding:16px 30px 12px;transform:rotate(-3deg)}
 .pt{position:absolute;font:400 44px/1 "Lilita";color:#fff;background:#221B18;border-radius:14px;padding:10px 16px 7px;white-space:nowrap}
+.lg{position:absolute;left:50px;right:50px;top:1560px;background:rgba(255,255,255,.93);border:6px solid #221B18;border-radius:24px;padding:12px 14px 8px;font:400 38px/1.5 "Lilita";color:#221B18;text-align:center}.lg i{display:inline-block;width:30px;height:30px;border-radius:50%;margin:0 8px 0 16px;vertical-align:-3px;border:3px solid #221B18}
 .th{position:absolute;right:60px;top:560px;font:400 60px/1 "Lilita";color:#fff;background:#E5483B;border:8px solid #221B18;border-radius:24px;padding:16px 26px 12px}`;
 document.head.appendChild(st);
 const big = (s, top = 300, y = false, size = 84) => el('lb' + (y ? ' y' : ''), s, `left:0;right:0;top:${top}px;font-size:${size}px`);
 const L = {
   heater: el('pt', 'A HEATER?! 🔥', 'background:#E5483B'), without: big('…WITHOUT IT? 🤔', 300, false, 84), build: big("LET'S BUILD ONE 🔨", 300, true, 84),
   step1: big('STEP 1: A BOX 📦', 300, false, 84), ice: el('pt', '+ ICE 🧊', 'background:#2C6FB8'), done: big('DONE! ✅', 300, true, 100),
-  next: el('tag', '<span>NEXT DAY ☀️</span>'), warm: el('pt', 'WARM MILK 🤢', 'background:#E0882A'), pud: el('pt', 'PUDDLE 💧', 'background:#2C6FB8'), duck: el('tag', '<span>QUACK 🦆</span>'),
-  boilsAt: el('pt', 'BOILS AT −26 °C 🥶', 'background:#2C6FB8'), pipes: el('pt', 'PIPES', 'background:#5B6575'), boil: el('pt', 'IT BOILS 🫧', 'background:#2C6FB8'),
-  thief: big('HEAT THIEF 🦹', 300, true, 92), genius: big('GENIUS! ✅', 300, true, 96), minute: big('…FOR 1 MINUTE ⏱', 300, false, 84),
-  gas: el('pt', 'ALL GAS 💨', 'background:#5B6575'), cant: big("CAN'T COOL ❌", 300, false, 92),
-  sq: el('pt', 'SQUEEZE IT 🤏', 'background:#5B6575'), hum: el('tag', '<span>HMMMMMM… 🎵</span>'), hot: el('pt', 'HOT! 🔥', 'background:#E5483B'), rad: big('…A RADIATOR 🙃', 300, false, 88),
-  smores: el('tag', "<span>S'MORES 🔥</span>"),
-  dump: el('pt', 'HEAT ➡ KITCHEN', 'background:#E5483B'), liq: el('pt', 'GAS → LIQUID 💧', 'background:#2C6FB8'), warm2: el('pt', 'STILL WARM 😐', 'background:#E0882A'),
-  lead: el('tag', '<span>THIN AS PENCIL LEAD ✏️</span>'), icy: el('pt', 'ICY COLD ❄️', 'background:#2C6FB8'), loop: big('THE LOOP 🔁', 300, true, 96),
-  l1: el('pt', 'BOILS: TAKES HEAT', 'background:#2C6FB8'), l2: el('pt', 'SQUEEZE', 'background:#5B6575'), l3: el('pt', 'DUMPS HEAT', 'background:#E5483B'), l4: el('pt', 'THIN TUBE', 'background:#E0882A'),
-  did: big('YOU DID IT! 🎉', 300, true, 92), frost: el('pt', 'FROST ❄️', 'background:#5B9BD5'), blocks: big('FROST BLOCKS THE COLD ❌', 300, false, 74), peng: el('tag', '<span>NEW TENANT 🐧</span>'),
-  on: el('pt', 'ON 🔥', 'background:#E5483B'), off: el('pt', 'OFF ✅', 'background:#3E8E41'), eyes: el('pt', '…👀', 'background:#221B18'),
+  next: el('tag', '<span>NEXT DAY ☀️</span>'), warm: el('pt', 'MILK: 4 → 15 °C', 'background:#E0882A'), pud: el('pt', 'ICE MELTED: HEAT GOT IN', 'background:#2C6FB8'), duck: el('tag', '<span>ICE ONLY WORKS UNTIL IT MELTS</span>'),
+  boilsAt: el('pt', 'BOILS AT −26 °C (R-134a)', 'background:#2C6FB8'), pipes: el('pt', 'EVAPORATOR PIPES', 'background:#5B6575'), boil: el('pt', 'LOW PRESSURE: BOILS AT ≈ −20 °C', 'background:#2C6FB8'),
+  thief: big('BOILING SOAKS UP HEAT', 300, true, 80), genius: big('IT WORKS ✅', 300, true, 96), minute: big('…UNTIL THE LIQUID RUNS OUT', 300, false, 70),
+  gas: el('pt', 'ALL VAPOUR 💨', 'background:#5B6575'), cant: big('NO LIQUID LEFT TO BOIL ❌', 300, false, 70),
+  sq: el('pt', 'SQUEEZE IT 🤏', 'background:#5B6575'), hum: el('tag', '<span>THE HUM = THE COMPRESSOR MOTOR</span>'), hot: el('pt', 'HIGH PRESSURE · ≈ 60 °C', 'background:#E5483B'), rad: big('HOTTER THAN THE KITCHEN', 300, false, 74),
+  smores: el('tag', '<span>PRESSURE ↑ = TEMPERATURE ↑</span>'),
+  dump: el('pt', 'HEAT → KITCHEN AIR', 'background:#E5483B'), liq: el('pt', 'CONDENSES: VAPOUR → LIQUID', 'background:#2C6FB8'), warm2: el('pt', 'STILL ≈ 35 °C', 'background:#E0882A'),
+  lead: el('tag', '<span>≈ 0.7 mm WIDE, LIKE PENCIL LEAD ✏️</span>'), icy: el('pt', 'PRESSURE DROPS → ≈ −25 °C', 'background:#2C6FB8'), loop: big('THE LOOP 🔁', 300, true, 96),
+  l1: el('pt', 'EVAPORATOR: TAKES HEAT', 'background:#2C6FB8'), l2: el('pt', 'COMPRESSOR', 'background:#5B6575'), l3: el('pt', 'CONDENSER: DUMPS HEAT', 'background:#E5483B'), l4: el('pt', 'CAPILLARY', 'background:#E0882A'),
+  did: big('IT WORKS ✅', 300, true, 92), frost: el('pt', 'FROST = WATER FROM THE AIR', 'background:#5B9BD5'), blocks: big('FROST INSULATES THE PIPES', 300, false, 74), peng: el('tag', '<span>LESS COOLING, LONGER RUNNING</span>'),
+  on: el('pt', 'ON FOR ≈ 20–30 MIN', 'background:#E5483B'), off: el('pt', 'OFF · AGAIN IN ≈ 8–12 H', 'background:#3E8E41'), eyes: el('pt', 'MELT WATER → DRAIN', 'background:#2C6FB8'),
   cool: big('COOL THE KITCHEN? 🤔', 300, false, 80), nope: big('NOPE ❌', 300, false, 110), therm: el('th', ''), never: big('A FRIDGE NEVER MAKES COLD', 300, true, 72),
-  you: el('pt', "YOUR FOOD'S HEAT ➡ YOU", 'background:#E5483B'), close: el('tag', '<span>🐧 PLEASE CLOSE THE DOOR</span>'),
+  you: el('pt', "FOOD'S HEAT + MOTOR HEAT → YOU", 'background:#E5483B'), close: el('tag', "<span>A FRIDGE MOVES HEAT.<br>IT DOESN'T MAKE COLD.</span>"), lg: el('lg', ''),
 };
 const banners = [[C.bottle + .2, 'REFRIGERANT'], [C.comp - .2, 'COMPRESSOR'], [C.coils - .2, 'CONDENSER COILS'], [C.tube - .2, 'CAPILLARY TUBE'], [C.heater - .2, 'DEFROST HEATER']].map(([t, s]) => [t, el('ban', s)]);
 const pop = (d, t, a, b, tf = '') => { const on = t >= a && t < b; d.style.display = on ? 'block' : 'none'; if (on) { const k = eo(seg(t, a, a + .22)); d.style.transform = `${tf} scale(${.6 + .4 * k + .08 * Math.sin(seg(t, a, a + .35) * Math.PI)})`; d.style.opacity = 1 - seg(t, b - .15, b); } };
@@ -345,16 +340,16 @@ const caps = makeCaptions(ov, VO, words, lines, { y: 1300, size: 96 });
 const EV = [];
 {
   const add = (type, t, o = {}) => EV.push({ type, t: +(+t).toFixed(3), ...o });
-  add('musicStop', 0, { d: C.reset }); add('musicStop', C.hum - .05, { d: C.day - C.hum }); add('musicStop', C.blocks - .05, { d: C.heater - C.blocks });
+  add('musicStop', 0, { d: C.reset }); add('musicStop', C.blocks - .05, { d: C.heater - C.blocks });
   add('hum', 0, { d: C.reset }); add('hum', C.comp + .3, { d: FULL - C.comp - .3 }); add('humLoud', C.hum, { d: C.day - C.hum });
   for (const t of [C.open, 8.0, C.dopen]) add('door', t); for (const t of [C.shut, C.dclose + .2]) add('doorShut', t);
   add('poofBig', C.reset); for (const [t] of POOFS.slice(1)) add('poof', t);
-  add('clunk', C.box + .05); add('clink', C.ice + .1); add('tick', C.nextDay, { d: 1.0 }); add('slurp', C.milk); add('yuck', C.milk + .5);
-  add('drip', C.puddle); add('squeak', C.duck); add('squeak', C.duck + .35); add('splash', C.duck - .05);
+  add('clunk', C.box + .05); add('clink', C.ice + .1); add('tick', C.nextDay, { d: 1.0 }); 
+  add('drip', C.puddle);
   add('bubbles', C.boils, { d: 1.4 }); add('bubbles', C.boil, { d: 2.6 }); add('whoosh', C.steal); add('fizzle', C.gas);
-  add('clank', C.comp + .1); add('sizzle', C.hot, { d: 2.0 }); add('sizzle', C.smores, { d: 2.0 }); add('whoosh', C.dump); add('whoosh', C.dump + 1.2);
-  add('hiss', C.burst, { d: 1.0 }); add('sparkle', C.icy); add('crackle', C.frost, { d: 3.2 }); add('squawk', C.peng + .1); add('click', C.on); add('sizzle', C.on + .2, { d: 1.4 }); add('click', C.off);
-  add('drips', C.melt, { d: 1.2 }); add('boing', C.hit); add('whoosh', C.throws); add('squawk', C.ask + .2);
+  add('clank', C.comp + .1); add('sizzle', C.hot, { d: 2.0 }); add('whoosh', C.dump); add('whoosh', C.dump + 1.2);
+  add('hiss', C.burst, { d: 1.0 }); add('sparkle', C.icy); add('crackle', C.frost, { d: 3.2 }); add('click', C.on); add('sizzle', C.on + .2, { d: 1.4 }); add('click', C.off);
+  add('drips', C.melt, { d: 1.2 }); add('whoosh', C.throws); 
   for (const t of [C.bottle, C.pipes, C.comp, C.coils, C.tube, C.heater]) add('pop', t);
   for (const [t] of banners) add('banner', t);
   for (const t of [C.done, C.genius, C.liquid, C.icy, C.did, C.off]) add('ding', t);
@@ -432,16 +427,16 @@ function render(t) {
   { const inlet = v3(.5, 1.95, -.4), rep = t >= C.burst && t < C.loop + 1.5 ? ((t - C.burst) % 1.3) / 1.3 : -1;
     spark.forEach(s => { s.m.visible = rep >= 0 && rep < .8; if (s.m.visible) { s.m.position.copy(inlet).addScaledVector(s.d, .25 * eo(rep / .8)); s.m.scale.setScalar(1.4 * (1 - rep / .8) + .01); } }); }
   // penguin
-  peng.visible = !pre && t >= C.peng - .2; peng.position.y = 1.19 + .5 * built(t, C.peng) * 0;
+  peng.visible = false; peng.position.y = 1.19 + .5 * built(t, C.peng) * 0;
   pHead.rotation.y = .3 * Math.sin(t * 1.3); pHead.rotation.z = t > C.melt && t < C.off ? .15 * Math.sin(t * 20) : 0;
   flip[0].rotation.z = -.2 - (t > C.peng && t < C.peng + 1.5 ? .9 + .4 * Math.sin(t * 14) : 0); flip[1].rotation.z = .2 + (t > C.ask ? 1.3 + .3 * Math.sin(t * 10) : 0);
   peng.rotation.y = t > C.ask ? .5 : 0;
   // milk carton eyes
   { const op = ss(seg(t, C.notice, C.notice + .2)) * (1 - ss(seg(t, C.hotday - .4, C.hotday))), look = .006 * Math.sin((t - C.notice) * 5);
-    milk.e.forEach(e => { e.lid.scale.set(1, Math.max(.05, 1 - op), 1); e.lid.position.y = .15 + .015 * op; e.p.position.x = e.x + look * op; }); }
+    milk.e.forEach(e => { e.w.visible = e.p.visible = e.lid.visible = false; e.lid.scale.set(1, Math.max(.05, 1 - op), 1); e.lid.position.y = .15 + .015 * op; e.p.position.x = e.x + look * op; }); }
   // kitchen, puddle, duck
   puddle.visible = !pre && t > C.nextDay && t < C.forget; puddle.scale.setScalar(.02 + 1.05 * ss(seg(t, C.nextDay + .5, C.puddle + .5)));
-  duck.visible = !pre && t >= C.duck - .1 && t < C.forget; duck.position.set(-.05, .02 + .015 * Math.sin(t * 4), 1.55); duck.rotation.y = .3 * Math.sin(t * 1.2) + 2.5;
+  duck.visible = false; duck.position.set(-.05, .02 + .015 * Math.sin(t * 4), 1.55); duck.rotation.y = .3 * Math.sin(t * 1.2) + 2.5;
   // the day / night / hot-day light
   const lapse = seg(t, C.nextDay, C.nextDay + 1.0), nightL = Math.sin(Math.PI * lapse) ** 2;
   const night = Math.max(pre ? 0 : nightL, ss(seg(t, C.hum - .3, C.hum + .3)) * (1 - ss(seg(t, C.day - .3, C.day + .2))));
@@ -457,9 +452,9 @@ function render(t) {
   S.focusShadow(0, .5);
   // characters
   animate(M, mTrack, t); animate(La, lTrack, t);
-  La.root.visible = Math.abs(La.root.position.x - 300) > 1; mask.visible = t > C.hum - .3 && t < SEG.D;
+  La.root.visible = Math.abs(La.root.position.x - 300) > 1; mask.visible = false;
   bottle.visible = !pre && t > C.bottle - .25 && t < C.pipes - .4; handMilk.g.visible = !pre && t > C.milk - .35 && t < C.duck - .3;
-  stick.visible = !pre && t > C.smores - .6 && t < SEG.D + .3; pencil.visible = !pre && t > C.pencil - .2 && t < C.burst;
+  stick.visible = false; pencil.visible = !pre && t > C.pencil - .2 && t < C.burst;
   mallowM.color.set('#FFFFFF').lerp(cB.set('#C98A3E'), ss(seg(t, C.smores + .2, C.smores + 1.8)));
   scene.updateMatrixWorld(true);
   if (bottle.visible) { hand.getWorldPosition(bottle.position).lerp(M.arms.L.hand.getWorldPosition(v3(0, 0, 0)), .5).add(v3(0, .02, 0)); bottle.quaternion.identity(); }
@@ -480,17 +475,21 @@ function render(t) {
   pin(L.pipes, t, C.pipes + .2, C.boil, fw(0, 1.95, -.42), 0, -100); pin(L.boil, t, C.boil, C.steal, fw(-.3, 1.65, -.42), 0, 110);
   pop(L.thief, t, C.steal, C.genius); pop(L.genius, t, C.genius, C.minute); pop(L.minute, t, C.minute, C.gas);
   pin(L.gas, t, C.gas, C.squeeze, fw(0, 1.8, -.42), 0, -120); pop(L.cant, t, C.cant, C.squeeze);
-  pin(L.sq, t, C.squeeze + .3, C.comp, fw(-.38, 1.0, -.56), 0, -60); pop(L.hum, t, C.hum + .1, C.day, `rotate(${3 * Math.sin(t * 30)}deg)`);
-  pin(L.hot, t, C.hot, C.radiator, fw(-.72, 1.3, -.7), 0, -80); pop(L.rad, t, C.radiator, SEG.D); pop(L.smores, t, C.smores, SEG.D);
+  pin(L.sq, t, C.squeeze + .3, C.comp, fw(-.38, 1.0, -.56), 0, -60); pop(L.hum, t, C.hum + .1, C.day);
+  pin(L.hot, t, C.hot, C.radiator, fw(-.72, 1.3, -.7), 0, -80); pop(L.rad, t, C.radiator, SEG.D); pop(L.smores, t, C.radiator + .3, SEG.D + 1.2);
   pin(L.dump, t, C.dump, C.liquid, fw(0, 1.9, -.9), 0, -110); pin(L.liq, t, C.liquid, C.warm - .3, fw(.2, .9, -.66), 0, 90);
   pin(L.warm2, t, C.warm, C.tube - .2, fw(.55, .9, -.64), 0, 80); pop(L.lead, t, C.pencil, C.burst); pin(L.icy, t, C.icy, C.loop - .2, fw(.5, 1.95, -.42), 0, -90);
   pop(L.loop, t, C.loop, SEG.E); pin(L.l1, t, C.loop + .3, SEG.E, fw(0, 1.95, -.42), 0, -80); pin(L.l2, t, C.loop + .5, SEG.E, fw(0, .35, -.8), 0, 80);
   pin(L.l3, t, C.loop + .7, SEG.E, fw(-.3, 1.4, -.64), -60, 0); pin(L.l4, t, C.loop + .9, SEG.E, fw(.72, 1.2, -.6), 60, 40);
-  pop(L.did, t, C.did, C.frost); pin(L.frost, t, C.frost + .4, C.peng - .2, fw(0, 1.95, -.42), 0, -110); pop(L.blocks, t, C.blocks, C.peng); pop(L.peng, t, C.peng + .2, C.heater);
-  pin(L.on, t, C.on, C.off, fw(0, 1.55, -.38), 0, 100); pin(L.off, t, C.off, C.notice, fw(0, 1.55, -.38), 0, 100); pin(L.eyes, t, C.notice + .3, C.hotday, fw(.18, .95, .05), 0, -90);
+  pop(L.did, t, C.did, C.frost); pin(L.frost, t, C.frost + .4, C.blocks, fw(0, 1.95, -.42), 0, -110); pop(L.blocks, t, C.blocks, C.peng); pop(L.peng, t, C.blocks + .6, C.heater - .2);
+  pin(L.on, t, C.on, C.off, fw(0, 1.55, -.38), 0, 100); pin(L.off, t, C.off, C.hotday, fw(0, 1.55, -.38), 0, 100); pin(L.eyes, t, C.off + .4, C.hotday, fw(0, .9, -.35), 0, 60);
   pop(L.cool, t, C.hotday + .6, C.nope); pop(L.nope, t, C.nope, C.never);
   { const on = t > C.hotday + .6 && t < C.dclose; L.therm.style.display = on ? 'block' : 'none'; const temp = 30 + 3 * ss(seg(t, C.nope, C.throws + 1)); L.therm.innerHTML = `🌡 ${temp.toFixed(1)} °C`; }
-  pop(L.never, t, C.never, C.ask); pin(L.you, t, C.throws + .3, C.ask, M.head.getWorldPosition(v3(0, 0, 0)), 0, -170); pop(L.close, t, C.ask, FULL + 1);
+  pop(L.never, t, C.never, C.sum); pin(L.you, t, C.throws + .3, C.sum, M.head.getWorldPosition(v3(0, 0, 0)), 0, -170); pop(L.close, t, C.sum, FULL + 1);
+  { const st = pre || t < C.flow || t >= C.hotday ? 0 : t < C.comp ? 1 : t < C.coils ? 2 : 3;
+    if (L.lg.dataset.st !== String(st)) { L.lg.dataset.st = st; const it = [['#2F9BF0', 'COLD LIQUID'], ['#DCEEF8', 'BOILING'], ['#C3D2DE', 'VAPOUR'], ['#F0503A', 'HOT GAS'], ['#F2A33A', 'WARM LIQUID']].slice(0, [0, 3, 4, 5][st]);
+      L.lg.innerHTML = it.map(([c, n]) => `<span style="white-space:nowrap"><i style="background:${c}"></i>${n}</span>`).join(' '); }
+    L.lg.style.display = st ? 'block' : 'none'; }
   if (Q.get('q') !== 'nosubs') caps.update(t); else caps.update(-1);
   S.render();
 }

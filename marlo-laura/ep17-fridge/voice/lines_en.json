@@ -16,10 +16,6 @@
   "text": "But by tomorrow, you've got warm milk and a puddle."
  },
  {
-  "id": "a3",
-  "text": "Laura brought her duck."
- },
- {
   "id": "b1",
   "text": "So forget ice. You need a strange liquid, one that boils even when it's freezing cold."
  },
@@ -44,10 +40,6 @@
   "text": "But squeezing makes the gas hot. You're building a fridge, and you just made a radiator."
  },
  {
-  "id": "c3",
-  "text": "Marlo is making s'mores."
- },
- {
   "id": "d1",
   "text": "So put the hot part outside. Coils on the back dump the heat into your kitchen, and the gas turns liquid again."
  },
@@ -64,10 +56,6 @@
   "text": "You did it! Until frost creeps over the pipes, thicker and thicker, and blocks the cold."
  },
  {
-  "id": "e2",
-  "text": "A penguin moved in."
- },
- {
   "id": "e3",
   "text": "And that's why there's a heater. It switches on, melts the frost, and shuts off before your food notices."
  },
@@ -78,9 +66,5 @@
  {
   "id": "f2",
   "text": "Because a fridge never makes cold. It just throws your food's heat at you."
- },
- {
-  "id": "f3",
-  "text": "The penguin would like you to close the door."
  }
 ]

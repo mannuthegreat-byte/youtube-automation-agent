@@ -16,4 +16,4 @@ node core/render/events.mjs "$HERE" --size $SIZE
 node core/render/video.mjs "$HERE" --fps 24 --size $SIZE --workers 3 --out "$HERE/out/video.mp4"
 "$PY" "$HERE/mix.py"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix_en.wav" "$HERE/ep17-fridge.mp4" 24 0
-node core/render/still.mjs "$HERE" 69 --q q=nosubs --prefix poster_ --size $SIZE --out "$HERE/out" && cp "$HERE/out/poster_69.jpg" "$HERE/poster.jpg"
+node core/render/still.mjs "$HERE" 55.2 --q q=nosubs --prefix poster_ --size $SIZE --out "$HERE/out" && cp "$HERE/out/poster_55.2.jpg" "$HERE/poster.jpg"

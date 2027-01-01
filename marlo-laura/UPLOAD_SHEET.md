@@ -437,7 +437,7 @@ how a submarine works, how submarines dive, ballast tanks, submarine hull pressu
 
 ---
 
-## Ep. 17 · `ep17-fridge/ep17-fridge.mp4` (86.5 s)
+## Ep. 17 · `ep17-fridge/ep17-fridge.mp4` (78 s)
 
 **Title**
 ```
@@ -447,8 +447,9 @@ There's a Heater Inside Your Fridge 🧊🔥 #Shorts
 ```
 There's a heater hiding inside your fridge, and without it your fridge could stop working. So Marlo builds one to find out why.
 
-A box of ice (warm milk and a puddle by tomorrow), a strange liquid that boils even when it's freezing, a compressor
-(that's the hum at night), coils on the back, a tube as thin as pencil lead… and then the frost. A penguin moves in.
+A box of ice (warm milk and a puddle by tomorrow), a refrigerant that boils at −26 °C, a compressor (that's the hum at
+night), condenser coils on the back, a capillary tube as thin as pencil lead… and then the frost, and the defrost heater
+that melts it.
 
 Can you cool your kitchen by leaving the fridge door open? Nope. It gets hotter.
 

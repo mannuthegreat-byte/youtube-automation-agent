@@ -1,21 +1,7 @@
 // Ep. 17 timing (s). Narration starts from the voice/ref timing guide (dur.json).
-export const FULL = 86.5;
-export const VO = [ { id: 'h0', t: 0.2 }, { id: 'h1', t: 2.5 },
-  { id: 'a1', t: 7.1 }, { id: 'a2', t: 11.4 }, { id: 'a3', t: 14.3 },
-  { id: 'b1', t: 16.4 }, { id: 'b2', t: 21.3 }, { id: 'b3', t: 26.1 }, { id: 'b4', t: 28.3 },
-  { id: 'c1', t: 32.2 }, { id: 'c2', t: 36.9 }, { id: 'c3', t: 41.4 },
-  { id: 'd1', t: 43.8 }, { id: 'd2', t: 50.1 }, { id: 'd3', t: 54.7 },
-  { id: 'e1', t: 59.8 }, { id: 'e2', t: 64.8 }, { id: 'e3', t: 66.6 },
-  { id: 'f1', t: 72.5 }, { id: 'f2', t: 77.7 }, { id: 'f3', t: 81.6 } ];
-export const SEG = { A: 0, B: 16.4, C: 32.2, D: 43.8, E: 59.8, F: 72.5 };
+export const FULL = 78.1;
+export const VO = [ { id: 'h0', t: 0.2 }, { id: 'h1', t: 2.5 }, { id: 'a1', t: 7.1 }, { id: 'a2', t: 11.4 }, { id: 'b1', t: 14.6 }, { id: 'b2', t: 19.5 }, { id: 'b3', t: 24.3 }, { id: 'b4', t: 26.5 }, { id: 'c1', t: 30.4 }, { id: 'c2', t: 35.1 }, { id: 'd1', t: 39.65 }, { id: 'd2', t: 45.95 }, { id: 'd3', t: 50.55 }, { id: 'e1', t: 55.65 }, { id: 'e3', t: 60.7 }, { id: 'f1', t: 66.6 }, { id: 'f2', t: 71.8 } ];
+export const SEG = { A: 0.0, B: 14.6, C: 30.4, D: 39.65, E: 55.65, F: 66.6 };
 export const CUE = {
-  open: .5, heat: 1.0, stop: 3.7, reset: 4.9,
-  box: 7.5, ice: 8.6, done: 9.3, food: 10.0, shut: 10.5,
-  nextDay: 11.5, milk: 12.5, puddle: 13.2, duck: 14.6,
-  forget: 16.8, bottle: 18.2, boils: 19.1, freezing: 20.0,
-  pipes: 21.7, flow: 22.2, boil: 23.1, steal: 23.7, genius: 26.1, minute: 27.4, gas: 28.8, cant: 30.5,
-  squeeze: 32.4, comp: 34.2, hum: 35.2, day: 36.8, hot: 38.0, radiator: 40.2, smores: 41.7,
-  outside: 44.6, coils: 45.5, dump: 46.6, liquid: 48.7, warm: 50.4, tube: 52.0, pencil: 53.3, burst: 54.8, icy: 56.9, loop: 58.1,
-  did: 59.8, frost: 60.7, blocks: 63.4, peng: 64.9, heater: 67.2, on: 68.4, melt: 68.9, off: 70.2, notice: 71.0,
-  hotday: 72.5, dopen: 74.6, nope: 75.6, hotter: 76.6, never: 78.3, throws: 79.8, hit: 80.6, ask: 81.7, dclose: 82.8, palm: 83.4, end: 86.5,
+  open: 0.5, heat: 1.0, stop: 3.7, reset: 4.9, box: 7.5, ice: 8.6, done: 9.3, food: 10.0, shut: 10.5, nextDay: 11.5, milk: 12.5, puddle: 13.2, duck: 14.3, forget: 15.0, bottle: 16.4, boils: 17.3, freezing: 18.2, pipes: 19.9, flow: 20.4, boil: 21.3, steal: 21.9, genius: 24.3, minute: 25.6, gas: 27.0, cant: 28.7, squeeze: 30.6, comp: 32.4, hum: 33.4, day: 35.0, hot: 36.2, radiator: 38.4, smores: 39.65, outside: 40.45, coils: 41.35, dump: 42.45, liquid: 44.55, warm: 46.25, tube: 47.85, pencil: 49.15, burst: 50.65, icy: 52.75, loop: 53.95, did: 55.65, frost: 56.55, blocks: 59.25, peng: 60.7, heater: 61.3, on: 62.5, melt: 63.0, off: 64.3, notice: 65.1, hotday: 66.6, dopen: 68.7, nope: 69.7, hotter: 70.7, never: 72.4, throws: 73.9, hit: 74.7, ask: 75.8, dclose: 76.0, palm: 76.7, end: 78.1, sum: 75.3,
 };

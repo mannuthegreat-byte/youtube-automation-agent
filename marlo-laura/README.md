@@ -43,8 +43,8 @@ the narrator tells the story while they act.
 - `ep16-sub/` · Ep. 16 "How a Submarine Works" (74 s, script by the channel owner): Marlo goes from a sealed steel
   tube (it floats, a seagull moves in) to a submarine (ballast tanks, compressed air, a round hull, batteries or a reactor,
   sonar, oxygen from water). Laura went snorkelling; the octopus lives under the dock.
-- `ep17-fridge/` · Ep. 17 "The Heater in Your Fridge" (86.5 s, script by the channel owner): Marlo builds a fridge
-  from a box of ice (warm milk, a puddle, Laura's duck) to the full loop (refrigerant, compressor, condenser coils, capillary
-  tube), then frost, a penguin moves in, and the defrost heater. Leaving the door open only heats the kitchen.
+- `ep17-fridge/` · Ep. 17 "The Heater in Your Fridge" (78 s, script by the channel owner, informative cut): Marlo builds
+  a fridge from a box of ice to the full loop (refrigerant, compressor, condenser coils, capillary tube) with temperatures,
+  pressures and a colour key on screen, then frost and the defrost heater. Leaving the door open only heats the kitchen.
 
 A new episode: copy an episode folder, link `kit -> ../kit`, write `voice/lines_en.json`, `story.js` and `main.js`.

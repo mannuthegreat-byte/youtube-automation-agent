@@ -1,6 +1,6 @@
 # Ep. 17 · The Heater in Your Fridge — the science, and where the cartoon simplifies
 
-Script by the channel owner (the problem → fix structure and the science lines), with Marlo & Laura jokes added around it.
+Script by the channel owner (the problem → fix structure and the science lines), shown by Marlo & Laura with on-screen facts (no extra joke lines).
 
 | Beat | What's true | How it's drawn |
 |---|---|---|
@@ -10,5 +10,8 @@ Script by the channel owner (the problem → fix structure and the science lines
 | Compressor | Squeezing the gas raises its pressure and temperature. That's the hum. | The pipe out of the compressor glows red. |
 | Condenser coils | The hot gas gives its heat to the kitchen air and condenses back to a liquid. | Red → orange dots in the coils on the back, heat blobs out into the room. |
 | Capillary tube | The thin tube (or an expansion valve) drops the pressure, so the liquid partly flashes to vapour and gets very cold before the evaporator. | Orange → blue after a thin coiled tube. **Simplified:** in real fridges the tube's thinness is what keeps the pressure high on one side and low on the other. |
-| Frost and the defrost heater | Moisture from the air freezes onto the evaporator; frost insulates it. Frost-free fridges run a heater for a few minutes at intervals to melt it, and the water drains out. | Frost thickens, the heater glows, drips. |
+| Frost and the defrost heater | Moisture from the air freezes onto the evaporator; frost insulates it. Frost-free fridges run a defrost heater for roughly 20–30 minutes, typically every 8–12 hours of compressor running (some models adapt this), and the melt water drains to a pan where it evaporates. | Frost thickens, the heater glows, drips. |
+| Refrigerant colours | Blue = cold liquid, pale = boiling, grey = vapour, red = hot high-pressure gas, orange = warm liquid. | Colour key at the bottom of the screen. |
 | Door open | The fridge moves heat from inside to the coils, and the motor adds its own heat, so with the door open the kitchen gets warmer overall. | The thermometer goes from 30 to 33 °C (exaggerated). |
+
+Numbers on screen are typical round figures: evaporator ≈ −20 to −25 °C, compressor outlet ≈ 60 °C, condenser outlet ≈ 35 °C, capillary bore ≈ 0.6–0.8 mm.
