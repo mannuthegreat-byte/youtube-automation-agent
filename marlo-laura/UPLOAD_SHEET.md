@@ -12,7 +12,7 @@ Short (Shorts can be up to 3 minutes; Ep. 2 and 3 are just over 60 s).
   want one.
 - Playlist: create **"Marlo & Laura"** once and add every episode to it.
 
-**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 16), using Studio's "Schedule" option.
+**Suggested schedule:** one a day at the same time, in episode order (Ep. 1 → Ep. 17), using Studio's "Schedule" option.
 
 ---
 
@@ -433,4 +433,30 @@ Marlo & Laura · Ep. 16
 **Tags**
 ```
 how a submarine works, how submarines dive, ballast tanks, submarine hull pressure, sonar explained, submarine oxygen electrolysis, science shorts, marlo and laura
+```
+
+---
+
+## Ep. 17 · `ep17-fridge/ep17-fridge.mp4` (86.5 s)
+
+**Title**
+```
+There's a Heater Inside Your Fridge 🧊🔥 #Shorts
+```
+**Description**
+```
+There's a heater hiding inside your fridge, and without it your fridge could stop working. So Marlo builds one to find out why.
+
+A box of ice (warm milk and a puddle by tomorrow), a strange liquid that boils even when it's freezing, a compressor
+(that's the hum at night), coils on the back, a tube as thin as pencil lead… and then the frost. A penguin moves in.
+
+Can you cool your kitchen by leaving the fridge door open? Nope. It gets hotter.
+
+Marlo & Laura · Ep. 17
+
+#fridge #howitworks #science #engineering #shorts
+```
+**Tags**
+```
+how a fridge works, refrigerator explained, why fridges have a heater, defrost heater, refrigeration cycle, compressor, condenser coils, science shorts, marlo and laura
 ```
